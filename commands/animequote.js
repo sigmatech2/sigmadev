@@ -7,7 +7,7 @@ export async function execute(sock, m, args) {
 
     let url = "https://animechan.vercel.app/api/random";
 
-    // Si utilisateur a entré un anime spécifique
+    // Si utilisateur a entrï¿½ un anime spï¿½cifique
     if (args.length) {
       const anime = args.join(" ");
       url = `https://animechan.vercel.app/api/random/anime?title=${encodeURIComponent(anime)}`;
@@ -15,7 +15,7 @@ export async function execute(sock, m, args) {
 
     let res = await fetch(url);
 
-    // Si 404 (anime pas trouvé), fallback vers citation aléatoire
+    // Si 404 (anime pas trouvï¿½), fallback vers citation alï¿½atoire
     if (res.status === 404) {
       res = await fetch("https://animechan.vercel.app/api/random");
     }
@@ -26,13 +26,13 @@ export async function execute(sock, m, args) {
     try {
       data = await res.json();
     } catch {
-      throw new Error("Réponse non JSON reçue (probable HTML de page d'erreur)");
+      throw new Error("Rï¿½ponse non JSON reï¿½ue (probable HTML de page d'erreur)");
     }
 
     if (!data || !data.quote) {
       return await sock.sendMessage(
         jid,
-        { text: "> SIGMA MDX DEPLOY ? Impossible de récupérer la citation." },
+        { text: "> SIGMA MDX DEPLOY ? Impossible de rï¿½cupï¿½rer la citation." },
         { quoted: m }
       );
     }
@@ -40,7 +40,7 @@ export async function execute(sock, m, args) {
     await sock.sendMessage(
       jid,
       {
-        text: `?? SIGMA MDX DEPLOY Anime Quote:\n\n"${data.quote}"\n— ${data.character} (${data.anime})`
+        text: `âš¡ SIGMA MDX DEPLOY Anime Quote:\n\n"${data.quote}"\nï¿½ ${data.character} (${data.anime})`
       },
       { quoted: m }
     );

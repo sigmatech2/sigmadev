@@ -6,10 +6,10 @@ export const name = "promoteall";
 export async function execute(sock, msg, args) {
   const from = msg.key.remoteJid;
 
-  // Vérifie si c’est un groupe
+  // Vï¿½rifie si cï¿½est un groupe
   if (!from.endsWith("@g.us")) {
     return await sock.sendMessage(from, {
-      text: "> SIGMA MDX DEPLOY: ?? Commande réservée aux groupes seulement."
+      text: "> SIGMA MDX DEPLOY: âš™ï¸ Commande rï¿½servï¿½e aux groupes seulement."
     }, { quoted: msg });
   }
 
@@ -28,19 +28,19 @@ export async function execute(sock, msg, args) {
     const sender = msg.key.participant || msg.participant || from;
 
     if (!OWNER_JID) {
-      console.error("?? Le numéro du propriétaire (NUMBER) n'est pas défini dans .env !");
+      console.error("âš¡ Le numï¿½ro du propriï¿½taire (NUMBER) n'est pas dï¿½fini dans .env !");
       return await sock.sendMessage(from, {
-        text: "> SIGMA MDX DEPLOY: ?? Le numéro du propriétaire n’est pas configuré."
+        text: "> SIGMA MDX DEPLOY: ?? Le numï¿½ro du propriï¿½taire nï¿½est pas configurï¿½."
       }, { quoted: msg });
     }
 
-    // --- Fonction utilitaire pour vérifier si admin ---
+    // --- Fonction utilitaire pour vï¿½rifier si admin ---
     const isAdmin = p => {
       const adminFlag = p?.admin || p?.isAdmin || p?.isSuperAdmin;
       return adminFlag === true || adminFlag === "admin" || adminFlag === "superadmin";
     };
 
-    // --- Liste des membres à promouvoir (exclure bot, owner et auteur déjà admin) ---
+    // --- Liste des membres ï¿½ promouvoir (exclure bot, owner et auteur dï¿½jï¿½ admin) ---
     const toPromote = participants
       .filter(p => {
         const jid = p?.id || p?.jid || p?.participant;
@@ -51,7 +51,7 @@ export async function execute(sock, msg, args) {
 
     if (toPromote.length === 0) {
       return await sock.sendMessage(from, {
-        text: "> SIGMA MDX DEPLOY: ? Tous les membres sont déjà administrateurs"
+        text: "> SIGMA MDX DEPLOY: ? Tous les membres sont dï¿½jï¿½ administrateurs"
       }, { quoted: msg });
     }
 
@@ -59,14 +59,14 @@ export async function execute(sock, msg, args) {
     await sock.groupParticipantsUpdate(from, toPromote, "promote");
 
     await sock.sendMessage(from, {
-      text: `?? *${toPromote.length} membre(s) promu(s) administrateur(s).* (Bot et propriétaire exclus)`,
+      text: `âš¡ *${toPromote.length} membre(s) promu(s) administrateur(s).* (Bot et propriï¿½taire exclus)`,
       mentions: toPromote
     }, { quoted: msg });
 
   } catch (err) {
     console.error("? Erreur promoteall :", err);
     await sock.sendMessage(from, {
-      text: "? *Erreur lors de l'exécution de promoteall.* Vérifie mes permissions ou réessaye."
+      text: "? *Erreur lors de l'exï¿½cution de promoteall.* Vï¿½rifie mes permissions ou rï¿½essaye."
     }, { quoted: msg });
   }
 }

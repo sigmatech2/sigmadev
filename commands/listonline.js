@@ -1,11 +1,11 @@
 export const name = "listonline";
-export const description = "Liste tous les membres supposés en ligne dans le groupe avec style SIGMA MDX DEPLOY";
+export const description = "Liste tous les membres supposï¿½s en ligne dans le groupe avec style SIGMA MDX DEPLOY";
 
 export async function execute(sock, msg, args) {
   try {
     const jid = msg.key.remoteJid;
 
-    // Vérifie que c'est un groupe
+    // Vï¿½rifie que c'est un groupe
     if (!jid.endsWith("@g.us")) {
       return await sock.sendMessage(
         jid,
@@ -14,14 +14,14 @@ export async function execute(sock, msg, args) {
       );
     }
 
-    // Récupération des participants
+    // Rï¿½cupï¿½ration des participants
     const groupMetadata = await sock.groupMetadata(jid);
     const participants = groupMetadata.participants || [];
 
     if (participants.length === 0) {
       return await sock.sendMessage(
         jid,
-        { text: "> ?? SIGMA MDX DEPLOY : Aucun membre trouvé dans le groupe." },
+        { text: "> ?? SIGMA MDX DEPLOY : Aucun membre trouvï¿½ dans le groupe." },
         { quoted: msg }
       );
     }
@@ -52,10 +52,10 @@ export async function execute(sock, msg, args) {
       "https://files.catbox.moe/s0opn7.jpg"
     ];
 
-    // Choix aléatoire d'une image
+    // Choix alï¿½atoire d'une image
     const randomImage = images[Math.floor(Math.random() * images.length)];
 
-    // Mentions décorées
+    // Mentions dï¿½corï¿½es
     const mentions = participants.map(p => p.id);
     const decoratedMentions = participants
       .map(p => `> ?@${p.id.split("@")[0]}`)
@@ -66,7 +66,7 @@ export async function execute(sock, msg, args) {
         ? SIGMA MDX DEPLOY ?
 > +--------------------+
 
-?? Membres en ligne supposés (${participants.length}) :
+?? Membres en ligne supposï¿½s (${participants.length}) :
 
 ${decoratedMentions}
 
@@ -84,7 +84,7 @@ ${decoratedMentions}
     );
 
   } catch (err) {
-    console.error("_?SIGMA MDX MDX??:_ ? Erreur listonline :", err);
+    console.error("_âš¡SIGMA MDX MDXâš¡:_ ? Erreur listonline :", err);
     await sock.sendMessage(
       msg.key.remoteJid,
       { text: "> ?? SIGMA MDX DEPLOY : Impossible de lister les membres en ligne." },

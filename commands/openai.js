@@ -2,8 +2,40 @@ import axios from "axios";
 
 export const name = "openai";
 
-const GIFTED_AI_ENDPOINT = "https://api.giftedtech.co.ke/api/ai/ai";
-const GIFTED_API_KEY = process.env.GIFTED_API_KEY || "gifted";
+const AI_APIS = [
+  {
+    name: "GiftedTech",
+    call: async (query) => {
+      const { data } = await axios.get("https://api.giftedtech.co.ke/api/ai/ai", {
+        params: { apikey: process.env.GIFTED_API_KEY || "gifted", q: query },
+        timeout: 15000
+      });
+      return data?.result || data?.message || data?.answer || null;
+    }
+  },
+  {
+    name: "BK9",
+    call: async (query) => {
+      const { data } = await axios.get("https://bk9.fun/ai/GPT4o", {
+        params: { q: query },
+        timeout: 15000
+      });
+      return data?.BK9 || data?.result || null;
+    }
+  }
+];
+
+async function queryAI(query) {
+  for (const api of AI_APIS) {
+    try {
+      const result = await api.call(query);
+      if (result) return result;
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}
 
 export async function execute(sock, msg, args, from) {
   const query = args.join(" ").trim();
@@ -14,25 +46,17 @@ export async function execute(sock, msg, args, from) {
   }
 
   try {
-    await sock.sendMessage(from, { text: "🧠 OpenAI réfléchit..." }, { quoted: msg });
+    await sock.sendMessage(from, { text: "🧠 OpenAI reflechit..." }, { quoted: msg });
 
-    const { data } = await axios.get(GIFTED_AI_ENDPOINT, {
-      params: {
-        apikey: GIFTED_API_KEY,
-        q: query
-      },
-      timeout: 30000
-    });
-
-    const answer = data?.result || data?.message || data?.answer;
+    const answer = await queryAI(query);
     if (!answer) {
       return await sock.sendMessage(from, {
-        text: "> OpenAI n'a pas répondu. Réessaie plus tard."
+        text: "> OpenAI n'a pas repondu. Reessaie plus tard."
       }, { quoted: msg });
     }
 
     await sock.sendMessage(from, {
-      text: `🧠 *OpenAI:*\n\n${answer}\n\n> ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴍᴜᴢᴀɴ sɪɢᴍᴀ`
+      text: `🧠 *OpenAI:*\n\n${answer}\n\n> *powered by SIGMA MDX*`
     }, { quoted: msg });
   } catch (err) {
     console.error("Erreur openai :", err);

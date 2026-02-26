@@ -27,7 +27,7 @@ export async function execute(sock, m, args) {
       );
     }
 
-    let msg = `?? *iTunes Search Results*\n\n`;
+    let msg = `⚡ *iTunes Search Results*\n\n`;
 
     data.results.forEach((song, i) => {
       msg +=

@@ -1,4 +1,4 @@
-﻿import axios from "axios";
+import axios from "axios";
 import fs from "fs";
 import gTTS from "node-gtts";
 import path from "path";
@@ -52,7 +52,7 @@ export async function execute(sock, msg, args) {
   } catch (err) {
     console.error("? Erreur commande SIGMA MDX :", err);
     await sock.sendMessage(msg.key.remoteJid, {
-      text: `> SIGMA MDX DEPLOY: ?? Erreur : ${err.message}`
+      text: `> SIGMA MDX DEPLOY: ❌ Erreur : ${err.message}`
     }, { quoted: msg });
   }
 }

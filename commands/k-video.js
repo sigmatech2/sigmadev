@@ -6,7 +6,7 @@ export async function execute(sock, msg, args) {
   const from = msg.key.remoteJid;
 
   try {
-    // Récupération du texte envoyé ou cité
+    // Rï¿½cupï¿½ration du texte envoyï¿½ ou citï¿½
     const textMsg =
       msg.message?.conversation?.trim() ||
       msg.message?.extendedTextMessage?.text?.trim() ||
@@ -17,13 +17,13 @@ export async function execute(sock, msg, args) {
     const quoted = msg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
     const quotedText = quoted?.conversation || quoted?.extendedTextMessage?.text || "";
 
-    // Détermination du prompt à utiliser
+    // Dï¿½termination du prompt ï¿½ utiliser
     const used = (textMsg.split(/\s+/)[0] || ".sora");
     const prompt = textMsg.slice(used.length).trim() || quotedText;
 
     if (!prompt) {
       await sock.sendMessage(from, {
-        text: `> SIGMA MDX DEPLOY :?? Fournis une description pour générer la vidéo.\n\n> Exemple : . k-video anime girl with short blue hair`
+        text: `> SIGMA MDX DEPLOY :?? Fournis une description pour gï¿½nï¿½rer la vidï¿½o.\n\n> Exemple : . k-video anime girl with short blue hair`
       }, { quoted: msg });
       return;
     }
@@ -31,33 +31,33 @@ export async function execute(sock, msg, args) {
     // Message initial
     await sock.sendMessage(from, {
       text: `> +----SIGMA MDX DEPLOY----+
-> ? Génération de la vidéo...
-> ? Objectif  : ${prompt}
+> âŒ Gï¿½nï¿½ration de la vidï¿½o...
+> âŒ Objectif  : ${prompt}
 > +---------------+`
     }, { quoted: msg });
 
-    // Requête vers l’API Sora
+    // Requï¿½te vers lï¿½API Sora
     const apiUrl = `https://okatsu-rolezapiiz.vercel.app/ai/txt2video?text=${encodeURIComponent(prompt)}`;
     const { data } = await axios.get(apiUrl, {
       timeout: 120000,
       headers: { "User-Agent": "Mozilla/5.0 (SIGMA MDDEPLOY)" }
     });
 
-    // Vérification du résultat
+    // Vï¿½rification du rï¿½sultat
     const videoUrl = data?.videoUrl || data?.result || data?.data?.videoUrl;
-    if (!videoUrl) throw new Error("Aucune vidéo trouvée dans la réponse de l’API.");
+    if (!videoUrl) throw new Error("Aucune vidï¿½o trouvï¿½e dans la rï¿½ponse de lï¿½API.");
 
-    // Envoi du résultat
+    // Envoi du rï¿½sultat
     await sock.sendMessage(from, {
       video: { url: videoUrl },
       mimetype: "video/mp4",
-      caption: `> ?? **Vidéo générée par SIGMA MDX DEPLOY*\n> ?? Objectif : ${prompt}`
+      caption: `> ?? **Vidï¿½o gï¿½nï¿½rï¿½e par SIGMA MDX DEPLOY*\n> ?? Objectif : ${prompt}`
     }, { quoted: msg });
 
   } catch (err) {
     console.error("? Erreur K12 :", err?.message || err);
     await sock.sendMessage(from, {
-      text: `> ?? SIGMA MDX DEPLOY: Échec de la génération vidéo.\n> Réessaie avec un autre prompt.`
+      text: `> ?? SIGMA MDX DEPLOY: ï¿½chec de la gï¿½nï¿½ration vidï¿½o.\n> Rï¿½essaie avec un autre prompt.`
     }, { quoted: msg });
   }
 }

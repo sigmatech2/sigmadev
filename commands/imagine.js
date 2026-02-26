@@ -1,8 +1,34 @@
 import axios from "axios";
 
 export const name = "imagine";
-export const description = "Génère une image à partir d’un prompt via AI";
-export const category = "?? AI";
+export const description = "Genere une image a partir d'un prompt via AI";
+export const category = "AI";
+
+const IMAGE_APIS = [
+  {
+    name: "ShizoAPI",
+    call: async (prompt) => {
+      const response = await axios.get(`https://shizoapi.onrender.com/api/ai/imagine`, {
+        params: { apikey: "shizo", query: prompt },
+        responseType: "arraybuffer",
+        headers: { "User-Agent": "SIGMA-MDX/3.0" },
+        timeout: 30000
+      });
+      return Buffer.from(response.data);
+    }
+  },
+  {
+    name: "BK9",
+    call: async (prompt) => {
+      const response = await axios.get(`https://bk9.fun/ai/magicstudio`, {
+        params: { q: prompt },
+        responseType: "arraybuffer",
+        timeout: 30000
+      });
+      return Buffer.from(response.data);
+    }
+  }
+];
 
 export async function execute(sock, msg, args) {
   const from = msg.key.remoteJid;
@@ -14,57 +40,53 @@ export async function execute(sock, msg, args) {
 
     if (!rawText) {
       await sock.sendMessage(from, {
-        text: `> ?? SIGMA MDX DEPLOY: Exemple : .imagine un coucher de soleil sur les montagnes`
+        text: `> SIGMA MDX DEPLOY: Exemple : .imagine un coucher de soleil sur les montagnes`
       }, { quoted: msg });
       return;
     }
 
-    await sock.sendMessage(from, { text: "?? Génération de l'image en cours..." }, { quoted: msg });
+    await sock.sendMessage(from, { text: "ğŸ¨ Generation de l'image en cours..." }, { quoted: msg });
 
-    // Amélioration du prompt
     const prompt = enhancePrompt(rawText);
+    let imageBuffer = null;
 
-    // Appel API
-    const response = await axios.get(`https://shizoapi.onrender.com/api/ai/imagine?apikey=shizo&query=${encodeURIComponent(prompt)}`, {
-      responseType: "arraybuffer",
-      headers: { "User-Agent": "StPatrickMD/1.0" }
-    });
+    for (const api of IMAGE_APIS) {
+      try {
+        imageBuffer = await api.call(prompt);
+        if (imageBuffer && imageBuffer.length > 1000) break;
+        imageBuffer = null;
+      } catch {
+        continue;
+      }
+    }
 
-    const imageBuffer = Buffer.from(response.data);
-
-    const replyCaption = `> +---- SIGMA MDX DEPLOY ----+
->  Imagine : ${rawText}
-> +----------------+`;
+    if (!imageBuffer) {
+      return await sock.sendMessage(from, {
+        text: `> SIGMA MDX DEPLOY: Impossible de generer l'image. Reessayez plus tard.`
+      }, { quoted: msg });
+    }
 
     await sock.sendMessage(from, {
       image: imageBuffer,
-      caption: replyCaption
+      caption: `> +---- SIGMA MDX DEPLOY ----+\n> Imagine : ${rawText}\n> +----------------+`
     }, { quoted: msg });
 
   } catch (error) {
-    console.error("? Erreur Imagine:", error);
+    console.error("Erreur Imagine:", error);
     await sock.sendMessage(from, {
-      text: `> SIGMA MDX DEPLOY:?? Erreur\n> Impossible de générer l'image. Réessayez plus tard.`
+      text: `> SIGMA MDX DEPLOY: âŒ Impossible de generer l'image. Reessayez plus tard.`
     }, { quoted: msg });
   }
-};
+}
 
-// Fonction pour améliorer le prompt avec des mots-clés qualité
 function enhancePrompt(prompt) {
   const qualityEnhancers = [
-    "high quality",
-    "detailed",
-    "masterpiece",
-    "best quality",
-    "ultra realistic",
-    "4k",
-    "highly detailed",
-    "professional photography",
-    "cinematic lighting",
-    "sharp focus"
+    "high quality", "detailed", "masterpiece", "best quality",
+    "ultra realistic", "4k", "highly detailed",
+    "professional photography", "cinematic lighting", "sharp focus"
   ];
 
-  const numEnhancers = Math.floor(Math.random() * 2) + 3; // 3 ou 4 mots-clés
+  const numEnhancers = Math.floor(Math.random() * 2) + 3;
   const selectedEnhancers = qualityEnhancers
     .sort(() => Math.random() - 0.5)
     .slice(0, numEnhancers);

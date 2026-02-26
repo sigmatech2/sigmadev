@@ -6,7 +6,7 @@ export async function execute(sock, msg, args) {
   try {
     if (!args.length) {
       await sock.sendMessage(from, { 
-        text: "> ?? SIGMA MDX DEPLOY : Usage: !film <titre> [année]\nEx: !film Inception 2010" 
+        text: "> ?? SIGMA MDX DEPLOY : Usage: !film <titre> [annï¿½e]\nEx: !film Inception 2010" 
       }, { quoted: msg });
       return;
     }
@@ -21,19 +21,19 @@ export async function execute(sock, msg, args) {
     const data = await response.json();
     
     if (data.Response === "False") {
-      await sock.sendMessage(from, { text: "> ? SIGMA MDX DEPLOY : Film non trouvé." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> âŒ SIGMA MDX DEPLOY : Film non trouvï¿½." }, { quoted: msg });
       return;
     }
     
     const reply = `> ?? SIGMA MDX DEPLOY : ${data.Title}
-??????????????????
-?? Année: ${data.Year}
+ðŸŽ¨ðŸŽ¨ðŸŽ¨ðŸŽ¨ðŸŽ¨ðŸŽ¨
+?? Annï¿½e: ${data.Year}
 ?? Genre: ${data.Genre}
-? Durée: ${data.Runtime}
-?? Réalisateur: ${data.Director}
+? Durï¿½e: ${data.Runtime}
+?? Rï¿½alisateur: ${data.Director}
 ?? Acteurs: ${data.Actors.split(',').slice(0,3).join(',')}
 ?? Note: ${data.imdbRating}/10 (${data.imdbVotes} votes)
-??? Awards: ${data.Awards}
+ðŸŽ¨ Awards: ${data.Awards}
 ?? Synopsis: ${data.Plot.substring(0, 200)}...
 ?? IMDB: https://www.imdb.com/title/${data.imdbID}`;
     

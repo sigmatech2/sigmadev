@@ -10,7 +10,7 @@ export async function execute(sock, msg, args) {
 
     const query = args.join(" ");
 
-    // Vérification si une question est posée
+    // Vï¿½rification si une question est posï¿½e
 
     if (!query) {
 
@@ -26,11 +26,11 @@ export async function execute(sock, msg, args) {
 
     }
 
-    // Message d’attente
+    // Message dï¿½attente
 
     const sentMsg = await sock.sendMessage(from, {
 
-      text: "> SIGMA MDX DEPLOY : ??'?? ??????????....??????????"
+      text: "> SIGMA MDX DEPLOY : âš¡'âš¡ ğŸ¨ğŸ¨ğŸ¨?....ğŸ¨ğŸ¨?? âš¡"
 
     }, { quoted: msg });
 
@@ -42,11 +42,11 @@ export async function execute(sock, msg, args) {
 
     if (!data.success || !data.result) {
 
-      throw new Error("Aucune réponse obtenue.");
+      throw new Error("Aucune rï¿½ponse obtenue.");
 
     }
 
-    // Réponse stylisée
+    // Rï¿½ponse stylisï¿½e
 
     const reply = `> SIGMA MDX MD :
 
@@ -60,7 +60,7 @@ export async function execute(sock, msg, args) {
 
     await sock.sendMessage(msg.key.remoteJid, {
 
-      text: `> SIGMA MDX DEPLOY:?? Erreur : ${err.message}`
+      text: `> SIGMA MDX DEPLOY:âŒ Erreur : ${err.message}`
 
     }, { quoted: msg });
 

@@ -6,7 +6,7 @@ export async function execute(sock, msg, args) {
   const from = msg.key.remoteJid;
   const sender = msg.key.participant || msg.key.remoteJid;
   
-  // Vérifier si c'est un groupe
+  // Vï¿½rifier si c'est un groupe
   if (!from.endsWith('@g.us')) {
     return await sock.sendMessage(from, { 
       text: "? *SIGMA MDX DEPLOY*: This command only works in groups"
@@ -24,21 +24,21 @@ export async function execute(sock, msg, args) {
       }, { quoted: msg });
     }
 
-    // Filtrer pour ne pas se choisir soi-même
+    // Filtrer pour ne pas se choisir soi-mï¿½me
     const otherParticipants = participants.filter(id => id !== sender);
     
     if (otherParticipants.length === 0) {
       return await sock.sendMessage(from, { 
-        text: "? *SIGMA MDX DEPLOY*: You're alone in this group ??"
+        text: "? *SIGMA MDX DEPLOY*: You're alone in this group âœ…"
       }, { quoted: msg });
     }
 
-    // Choisir un "soulmate" aléatoire
+    // Choisir un "soulmate" alï¿½atoire
     const soulmate = otherParticipants[Math.floor(Math.random() * otherParticipants.length)];
     
-    // Créer le message avec mentions
-    const message = `?? *SIGMA MDX DEPLOY - Soulmate Match* ??\n\n` +
-                    `@${sender.split('@')[0]} ?? @${soulmate.split('@')[0]}\n\n` +
+    // Crï¿½er le message avec mentions
+    const message = `âš¡ *SIGMA MDX DEPLOY - Soulmate Match* ??\n\n` +
+                    `@${sender.split('@')[0]} ðŸ‘¤ @${soulmate.split('@')[0]}\n\n` +
                     `A match made in heaven! ?`;
     
     // Mentions pour les deux utilisateurs

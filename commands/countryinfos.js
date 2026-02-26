@@ -1,5 +1,5 @@
 export const name = "countryinfos";
-export const description = "Affiche les informations détaillées d’un pays.";
+export const description = "Affiche les informations dï¿½taillï¿½es dï¿½un pays.";
 
 export async function execute(sock, msg, args) {
   const from = msg.key.remoteJid;
@@ -7,12 +7,12 @@ export async function execute(sock, msg, args) {
   try {
     const countryName = args.join(" ").trim();
 
-    // === Vérifie si un pays est spécifié ===
+    // === Vï¿½rifie si un pays est spï¿½cifiï¿½ ===
     if (!countryName) {
       return await sock.sendMessage(
         from,
         {
-          text: "> SIGMA MDX MD ?? Fournis le nom d’un pays.\nExemple : *.countryinfos Pakistan*",
+          text: "> SIGMA MDX MD ?? Fournis le nom dï¿½un pays.\nExemple : *.countryinfos Pakistan*",
         },
         { quoted: msg }
       );
@@ -22,24 +22,24 @@ export async function execute(sock, msg, args) {
     await sock.sendMessage(
       from,
       {
-        text: `> SIGMA MDX DEPLOY: ?? Récupération des informations pour *${countryName}*...`,
+        text: `> SIGMA MDX DEPLOY: ?? Rï¿½cupï¿½ration des informations pour *${countryName}*...`,
       },
       { quoted: msg }
     );
 
-    // === Requête vers l’API ===
+    // === Requï¿½te vers lï¿½API ===
     const apiUrl = `https://api.siputzx.my.id/api/tools/countryInfo?name=${encodeURIComponent(
       countryName
     )}`;
     const res = await fetch(apiUrl);
     const data = await res.json();
 
-    // === Vérifie la validité de la réponse ===
+    // === Vï¿½rifie la validitï¿½ de la rï¿½ponse ===
     if (!data || !data.status || !data.data) {
       return await sock.sendMessage(
         from,
         {
-          text: `> SIGMA MDX DEPLOY:?? Aucune information trouvée pour *${countryName}*.\nVérifie le nom et réessaie.`,
+          text: `> SIGMA MDX DEPLOY:?? Aucune information trouvï¿½e pour *${countryName}*.\nVï¿½rifie le nom et rï¿½essaie.`,
         },
         { quoted: msg }
       );
@@ -47,18 +47,18 @@ export async function execute(sock, msg, args) {
 
     const info = data.data;
 
-    // === Formatage des données ===
+    // === Formatage des donnï¿½es ===
     const neighborsText =
       info.neighbors?.length > 0
-        ? info.neighbors.map((n) => `?? ${n.name}`).join(", ")
-        : "Aucun pays voisin trouvé.";
+        ? info.neighbors.map((n) => `âš¡ ${n.name}`).join(", ")
+        : "Aucun pays voisin trouvï¿½.";
 
     const caption = `> SIGMA MDX DEPLOY ?? *Informations sur ${info.name.common || countryName}*\n
 ?? *Capitale :* ${info.capital || "Inconnue"}
 ?? *Continent :* ${info.continent.name || "Inconnu"} ${info.continent.emoji || ""}
 ?? *Indicatif :* ${info.phoneCode || "N/A"}
-?? *Superficie :* ${info.area.squareKilometers} km² (${info.area.squareMiles} mi²)
-?? *Côté de conduite :* ${info.drivingSide || "N/A"}
+?? *Superficie :* ${info.area.squareKilometers} kmï¿½ (${info.area.squareMiles} miï¿½)
+?? *Cï¿½tï¿½ de conduite :* ${info.drivingSide || "N/A"}
 ?? *Monnaie :* ${info.currency || "N/A"}
 ?? *Langues :* ${info.languages?.native?.join(", ") || "N/A"}
 ?? *Connu pour :* ${info.famousFor || "N/A"}
@@ -69,7 +69,7 @@ export async function execute(sock, msg, args) {
 
 > Dev by SIGMA MDX`;
 
-    // === Envoi de la réponse avec drapeau ===
+    // === Envoi de la rï¿½ponse avec drapeau ===
     await sock.sendMessage(
       from,
       {
@@ -79,14 +79,14 @@ export async function execute(sock, msg, args) {
       { quoted: msg }
     );
 
-    console.log(`[SIGMA MDX MD] ? Informations pays envoyées pour : ${countryName}`);
+    console.log(`[SIGMA MDX MD] ? Informations pays envoyï¿½es pour : ${countryName}`);
 
   } catch (err) {
     console.error("[SIGMA MDX MD] ? Erreur countryinfos :", err);
     await sock.sendMessage(
       from,
       {
-        text: `> SIGMA MDX DEPLOY ?? Une erreur est survenue lors de la récupération des informations.\n?? Détails : ${err.message}`,
+        text: `> SIGMA MDX DEPLOY ?? Une erreur est survenue lors de la rï¿½cupï¿½ration des informations.\n?? Dï¿½tails : ${err.message}`,
       },
       { quoted: msg }
     );

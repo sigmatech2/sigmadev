@@ -9,10 +9,10 @@ export const name = "sigmavoice";
 
 export async function execute(sock, msg, args, from) {
   try {
-    // Vérifie que c'est dans un groupe
+    // Vï¿½rifie que c'est dans un groupe
     if (!from.endsWith("@g.us")) {
       await sock.sendMessage(from, { 
-        text: "> SIGMA MDX DEPLOY : Cette commande est réservée aux groupes uniquement." 
+        text: "> SIGMA MDX DEPLOY : Cette commande est rï¿½servï¿½e aux groupes uniquement." 
       }, { quoted: msg });
       return;
     }
@@ -20,7 +20,7 @@ export async function execute(sock, msg, args, from) {
     const sender = msg.key.participant || from;
     const senderNum = sender.split("@")[0].replace(/[^0-9]/g, "");
 
-    // Récupération des owners et sudo
+    // Rï¿½cupï¿½ration des owners et sudo
     const owners = (global.owners || []).map(n => n.replace(/[^0-9]/g, ""));
     const sudoList = loadSudo().map(n => n.replace(/[^0-9]/g, ""));
 
@@ -28,31 +28,31 @@ export async function execute(sock, msg, args, from) {
     const isSudo = sudoList.includes(senderNum);
     const isAdmin = await isGroupAdmin(sock, from, sender);
 
-    // Vérification des permissions
+    // Vï¿½rification des permissions
     if (!isOwner && !isSudo && !isAdmin) {
       await sock.sendMessage(from, { 
-        text: "> SIGMA MDX DEPLOY : Accès refusé.\nSeuls les admins, owners ou sudo peuvent utiliser cette commande." 
+        text: "> SIGMA MDX DEPLOY : Accï¿½s refusï¿½.\nSeuls les admins, owners ou sudo peuvent utiliser cette commande." 
       }, { quoted: msg });
       return;
     }
 
     const arg = args[0]?.toLowerCase();
 
-    // Affichage de l'état actuel si pas d'argument ou argument invalide
+    // Affichage de l'ï¿½tat actuel si pas d'argument ou argument invalide
     if (!arg || !["on", "off"].includes(arg)) {
-      const current = getGroupProtections(from).sigmaVoice ? "activé" : "désactivé";
+      const current = getGroupProtections(from).sigmaVoice ? "activï¿½" : "dï¿½sactivï¿½";
       await sock.sendMessage(from, { 
-        text: `> SIGMA MDX DEPLOY : ??? Mode SIGMA VOICE (IA Vocale Auto)\n\nÉtat actuel : *${current}*\n\nUtilisation :\n\`!sigmavoice on\` ? Activer les réponses vocales automatiques\n\`!sigmavoice off\` ? Désactiver`
+        text: `> SIGMA MDX DEPLOY : ðŸŽ¨ Mode SIGMA VOICE (IA Vocale Auto)\n\nï¿½tat actuel : *${current}*\n\nUtilisation :\n\`!sigmavoice on\` ? Activer les rï¿½ponses vocales automatiques\n\`!sigmavoice off\` ? Dï¿½sactiver`
       }, { quoted: msg });
       return;
     }
 
-    // Activation / Désactivation
+    // Activation / Dï¿½sactivation
     const newState = arg === "on";
     setGroupProtection(from, "sigmaVoice", newState);
 
     await sock.sendMessage(from, { 
-      text: `> SIGMA MDX DEPLOY : ??? SIGMA VOICE (IA Vocale) a été *${newState ? "activé" : "désactivé"}* dans ce groupe.`
+      text: `> SIGMA MDX DEPLOY : ðŸŽ¨ SIGMA VOICE (IA Vocale) a ï¿½tï¿½ *${newState ? "activï¿½" : "dï¿½sactivï¿½"}* dans ce groupe.`
     }, { quoted: msg });
 
   } catch (err) {
@@ -63,7 +63,7 @@ export async function execute(sock, msg, args, from) {
   }
 }
 
-// Fonction pour vérifier si l'utilisateur est admin du groupe
+// Fonction pour vï¿½rifier si l'utilisateur est admin du groupe
 async function isGroupAdmin(sock, groupJid, userJid) {
   try {
     const metadata = await sock.groupMetadata(groupJid);

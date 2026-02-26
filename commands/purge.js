@@ -4,7 +4,7 @@ export async function execute(sock, msg, args, options = {}) {
   const from = msg?.key?.remoteJid;
   const ownerNumber = (process.env.OWNER_NUMBER || "").replace(/[^0-9]/g, "") + "@s.whatsapp.net";
 
-  // ----- Réservé aux groupes -----
+  // ----- Rï¿½servï¿½ aux groupes -----
   if (!from || !from.endsWith("@g.us")) {
     await sock.sendMessage(from || msg.key.remoteJid, { text: "> SIGMA MDX DEPLOY : Commande de groupe" }, { quoted: msg });
     return;
@@ -16,39 +16,39 @@ export async function execute(sock, msg, args, options = {}) {
     const botJid = (sock?.user?.id || sock?.user?.jid || "").split?.(":")?.[0] || "";
     const allMembers = participants.map(p => p.id);
 
-    // ----- Membres à expulser : non-admin, ? bot, ? owner -----
+    // ----- Membres ï¿½ expulser : non-admin, ? bot, ? owner -----
     const toKick = participants
       .filter(p => !p.admin)
       .map(p => p.id)
       .filter(id => id !== botJid && id !== ownerNumber);
 
     if (toKick.length === 0) {
-      await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY : Aucun membre non-admin à expulser." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY : Aucun membre non-admin ï¿½ expulser." }, { quoted: msg });
       return;
     }
 
-    // ----- COMPTE À REBOURS 3s (propre, sans contour) -----
-    const cdMsg = await sock.sendMessage(from, { text: "3...??" });
+    // ----- COMPTE ï¿½ REBOURS 3s (propre, sans contour) -----
+    const cdMsg = await sock.sendMessage(from, { text: "3... âš¡" });
     await new Promise(r => setTimeout(r, 1000));
-    await sock.sendMessage(from, { text: "2...????", edit: cdMsg.key });
+    await sock.sendMessage(from, { text: "2...?? âš¡", edit: cdMsg.key });
     await new Promise(r => setTimeout(r, 1000));
-    await sock.sendMessage(from, { text: "1...??", edit: cdMsg.key });
+    await sock.sendMessage(from, { text: "1... âš¡", edit: cdMsg.key });
     await new Promise(r => setTimeout(r, 1000));
-    await sock.sendMessage(from, { text: "??????PURGE.???", edit: cdMsg.key });
+    await sock.sendMessage(from, { text: "âš¡ ðŸŽ¨?PURGE.? âš¡", edit: cdMsg.key });
 
     // ----- TEXTE DRAMATIQUE + IMAGE + HIDETAG -----
     const purgeText = `> +----- PURGE -----+
 Le Purificateur\n\n` +
-      `Je ne vois pas ce que vous appelez “folie”.\n` +
-      `Ce monde empeste la décadence — je ne fais que respirer ce que vous avez créé.\n\n` +
+      `Je ne vois pas ce que vous appelez ï¿½folieï¿½.\n` +
+      `Ce monde empeste la dï¿½cadence ï¿½ je ne fais que respirer ce que vous avez crï¿½ï¿½.\n\n` +
       `Et quand on voit la maladie, on doit agir.\n\n` +
-      `Je ne suis pas un monstre. Je suis une nécessité.\n` +
-      `La lame n’est pas cruelle : elle sépare. Elle choisit. Elle purifie.\n` +
-      `Les cris ? Ce ne sont que les prières de ceux qui comprennent trop tard.\n\n` +
-      `J’ai accepté ce que les autres refusent : la mission.\n` +
+      `Je ne suis pas un monstre. Je suis une nï¿½cessitï¿½.\n` +
+      `La lame nï¿½est pas cruelle : elle sï¿½pare. Elle choisit. Elle purifie.\n` +
+      `Les cris ? Ce ne sont que les priï¿½res de ceux qui comprennent trop tard.\n\n` +
+      `Jï¿½ai acceptï¿½ ce que les autres refusent : la mission.\n` +
       `Rendre au monde un visage net. Sans taches. Sans parasites.\n\n` +
       `Je ne tue pas.\n` +
-      `J’efface.\n\n` +
+      `Jï¿½efface.\n\n` +
       `> +-----------------+
 > By SIGMA MDX`;
 
@@ -63,12 +63,12 @@ Le Purificateur\n\n` +
 
     // ----- RAPPORT FINAL + HIDETAG -----
     await sock.sendMessage(from, {
-      text: `> SIGMA MDX MD: *Purge exécutée : ${toKick.length} membre(s) expulsé(s).*\nAdmin et owner protégés`,
+      text: `> SIGMA MDX MD: *Purge exï¿½cutï¿½e : ${toKick.length} membre(s) expulsï¿½(s).*\nAdmin et owner protï¿½gï¿½s`,
       mentions: allMembers
     });
 
   } catch (err) {
     console.error("Erreur purge :", err);
-    await sock.sendMessage(from, { text: "*Erreur lors de la purge.* Vérifie mes permissions." }, { quoted: msg });
+    await sock.sendMessage(from, { text: "*Erreur lors de la purge.* Vï¿½rifie mes permissions." }, { quoted: msg });
   }
 }

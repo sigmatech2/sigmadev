@@ -2,23 +2,23 @@
 export const name = "prefix";
 
 /**
- * Commande pour basculer ou afficher le mode préfixe du bot.
+ * Commande pour basculer ou afficher le mode prï¿½fixe du bot.
  * @param {import('@whiskeysockets/baileys').WASocket} sock
  * @param {import('@whiskeysockets/baileys').WAMessage} msg
  * @param {string[]} args
  */
 export async function execute(sock, msg, args) {
   const from = msg.key.remoteJid;
-  const currentMode = global.isPrefixMode ?? true; // Récupère l'état actuel (par défaut: true)
+  const currentMode = global.isPrefixMode ?? true; // Rï¿½cupï¿½re l'ï¿½tat actuel (par dï¿½faut: true)
 
-  // 1. Gérer l'affichage du statut actuel
+  // 1. Gï¿½rer l'affichage du statut actuel
   if (args.length === 0) {
     const statusText = currentMode 
-      ? `> SIGMA MDX DEPLOY: ? Le bot est actuellement en mode sans préfixe.\n\nUsage: ${global.PREFIXE_COMMANDE}menu`
-      : `? Le bot est actuellement en Mode sans préfix.\n\nUsage: menu`;
+      ? `> SIGMA MDX DEPLOY: ? Le bot est actuellement en mode sans prï¿½fixe.\n\nUsage: ${global.PREFIXE_COMMANDE}menu`
+      : `? Le bot est actuellement en Mode sans prï¿½fix.\n\nUsage: menu`;
     
     await sock.sendMessage(from, { 
-        text: `> SIGMA MDX DEPLOY: ?? Statut du Mode Préfixe:\n\n${statusText}\n\nPour changer, utilisez : ${global.isPrefixMode ? global.PREFIXE_COMMANDE : ''}prefix on|off` 
+        text: `> SIGMA MDX DEPLOY: ?? Statut du Mode Prï¿½fixe:\n\n${statusText}\n\nPour changer, utilisez : ${global.isPrefixMode ? global.PREFIXE_COMMANDE : ''}prefix on|off` 
     }, { quoted: msg });
     return;
   }
@@ -40,33 +40,33 @@ export async function execute(sock, msg, args) {
 
   if (newState === currentMode) {
       await sock.sendMessage(from, { 
-          text: `> SIGMA MDX DEPLOY ?? Le mode est déjà réglé sur ${newState ? 'AVEC PRÉFIXE' : 'SANS PRÉFIXE'}.` 
+          text: `> SIGMA MDX DEPLOY ?? Le mode est dï¿½jï¿½ rï¿½glï¿½ sur ${newState ? 'AVEC PRï¿½FIXE' : 'SANS PRï¿½FIXE'}.` 
       }, { quoted: msg });
       return;
   }
 
   try {
-    // 3. Basculer et sauvegarder l'état (nécessite l'accès à saveModePrefix)
+    // 3. Basculer et sauvegarder l'ï¿½tat (nï¿½cessite l'accï¿½s ï¿½ saveModePrefix)
     
-    // Si vous n'avez pas exporté saveModePrefix, vous devrez la coller ici 
+    // Si vous n'avez pas exportï¿½ saveModePrefix, vous devrez la coller ici 
     // ou la rendre globale dans index.js.
-    // Dans le cas de votre index.js précédent, nous allons supposer que vous avez
+    // Dans le cas de votre index.js prï¿½cï¿½dent, nous allons supposer que vous avez
     // rendu 'saveModePrefix' accessible ou que vous utilisez le code que j'ai
-    // intégré dans le gestionnaire de messages de l'index.js
+    // intï¿½grï¿½ dans le gestionnaire de messages de l'index.js
     
     if (typeof global.saveModePrefix !== "function") {
-         await sock.sendMessage(from, { text: "> ? Configuration interne manquante : la fonction saveModePrefix est introuvable." }, { quoted: msg });
+         await sock.sendMessage(from, { text: "> âŒ Configuration interne manquante : la fonction saveModePrefix est introuvable." }, { quoted: msg });
          return;
     }
     
     global.saveModePrefix(newState); // Appel de la fonction de sauvegarde
-    global.isPrefixMode = newState; // Mise à jour de l'état global
+    global.isPrefixMode = newState; // Mise ï¿½ jour de l'ï¿½tat global
 
-    const confirmationText = `> SIGMA MDX DEPLOY ?: Mode de commande mis à jour !\n\n> Le bot obéit maintenant ${newState ? 'AVEC PRÉFIXE' : 'SANS PRÉFIXE'}.`;
+    const confirmationText = `> SIGMA MDX DEPLOY ?: Mode de commande mis ï¿½ jour !\n\n> Le bot obï¿½it maintenant ${newState ? 'AVEC PRï¿½FIXE' : 'SANS PRï¿½FIXE'}.`;
     await sock.sendMessage(from, { text: confirmationText }, { quoted: msg });
     
   } catch (err) {
-    console.error("Erreur lors du changement de mode préfixe :", err);
-    await sock.sendMessage(from, { text: "> ? Échec de la mise à jour du mode préfixe. Vérifiez les logs." }, { quoted: msg });
+    console.error("Erreur lors du changement de mode prï¿½fixe :", err);
+    await sock.sendMessage(from, { text: "> âŒ ï¿½chec de la mise ï¿½ jour du mode prï¿½fixe. Vï¿½rifiez les logs." }, { quoted: msg });
   }
 }

@@ -14,7 +14,7 @@ export async function execute(sock, msg, args) {
       return;
     }
 
-    const sentMsg = await sock.sendMessage(from, { text:"> SIGMA MDX DEPLOY: ?? Recherche des paroles..." }, { quoted: msg });
+    const sentMsg = await sock.sendMessage(from, { text:"> SIGMA MDX DEPLOY: ðŸ” Recherche des paroles..." }, { quoted: msg });
 
     const apiUrl = `https://lyricsapi.fly.dev/api/lyrics?q=${encodeURIComponent(songTitle)}`;
     const res = await fetch(apiUrl);
@@ -29,19 +29,19 @@ export async function execute(sock, msg, args) {
 
     if (!lyrics) {
       await sock.sendMessage(from, {
-        text: `> SIGMA MDX MD:? aucune parole trouvée pour : "${songTitle}"`
+        text: `> SIGMA MDX MD:? aucune parole trouvï¿½e pour : "${songTitle}"`
       }, { quoted: msg });
       return;
     }
 
-    // Limite à 4096 caractères
+    // Limite ï¿½ 4096 caractï¿½res
     const maxChars = 4096;
     const output = lyrics.length > maxChars ? lyrics.slice(0, maxChars - 3) + "..." : lyrics;
 
     await sock.sendMessage(from, {
       text: `
 > +----- LYRICS -----+
-> SIGMA MDX DEPLOY: Titre trouvé 
+> SIGMA MDX DEPLOY: Titre trouvï¿½ 
 ?? Chanson : ${songTitle}
 > -------------------
 ${output}
@@ -51,7 +51,7 @@ ${output}
   } catch (error) {
     console.error("? Erreur dans la commande lyrics :", error);
     await sock.sendMessage(msg.key.remoteJid, {
-      text: `> SIGMA MDX DEPLOY:? Une erreur est survenue lors de la récupération des paroles pour "${args.join(" ")}".`
+      text: `> SIGMA MDX DEPLOY:? Une erreur est survenue lors de la rï¿½cupï¿½ration des paroles pour "${args.join(" ")}".`
     }, { quoted: msg });
   }
 }

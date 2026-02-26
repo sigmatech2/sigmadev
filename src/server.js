@@ -84,6 +84,14 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "..", "public", "index.html"));
 });
 
+// Healthcheck (monitoring / scalabilité)
+app.get("/health", (req, res) => {
+  res.json({
+    ok: true,
+    ...botManager.getRuntimeStats()
+  });
+});
+
 // Démarrer le processus d'appairage
 app.post("/api/pairing/start", async (req, res) => {
   try {
@@ -454,25 +462,34 @@ async function reconnectExistingBots() {
     }
     
     logger.info(`📋 ${bots.length} bot(s) trouvé(s) pour reconnexion`);
-    
-    for (const bot of bots) {
-      try {
-        logger.info(`🔄 Reconnexion du bot ${bot.uuid} (${bot.phoneNumber})...`);
-        
-        // Créer l'instance dans le BotManager
-        await botManager.createBot(bot.uuid, bot.phoneNumber, false);
-        
-        // Démarrer le bot
-        await botManager.startBot(bot.uuid);
-        
-        logger.info(`✅ Bot ${bot.uuid} reconnecté avec succès`);
-        
-      } catch (error) {
-        logger.error(`❌ Erreur reconnexion bot ${bot.uuid}: ${error.message}`);
-        // Mettre à jour le statut en erreur
-        await updateBotStatus(bot.uuid, "error");
+
+    const concurrency = Math.max(1, parseInt(process.env.BOT_RECONNECT_CONCURRENCY || "5"));
+    const delayMs = Math.max(0, parseInt(process.env.BOT_RECONNECT_DELAY_MS || "250"));
+
+    let idx = 0;
+    const worker = async () => {
+      while (idx < bots.length) {
+        const bot = bots[idx++];
+        try {
+          logger.info(`🔄 Reconnexion du bot ${bot.uuid} (${bot.phoneNumber})...`);
+
+          await botManager.createBot(bot.uuid, bot.phoneNumber, false);
+          await botManager.startBot(bot.uuid);
+
+          logger.info(`✅ Bot ${bot.uuid} reconnecté avec succès`);
+        } catch (error) {
+          logger.error(`❌ Erreur reconnexion bot ${bot.uuid}: ${error.message}`);
+          await updateBotStatus(bot.uuid, "error");
+        }
+
+        if (delayMs > 0) {
+          await new Promise((r) => setTimeout(r, delayMs));
+        }
       }
-    }
+    };
+
+    const workers = Array.from({ length: Math.min(concurrency, bots.length) }, () => worker());
+    await Promise.all(workers);
     
     logger.info("🎉 Reconnexion automatique terminée");
     
@@ -491,5 +508,4 @@ process.on("uncaughtException", (error) => {
   logger.error("Uncaught exception:", error);
   console.error("Uncaught exception:", error);
   console.error(error.stack);
-  process.exit(1);
 });

@@ -8,17 +8,17 @@ export async function execute(sock, msg, args) {
     
     if (!args.length) {
       return await sock.sendMessage(from, { 
-        text: `?? *SIGMA MDX DEPLOY Logo Generator*\n\n` +
+        text: `⚡ *SIGMA MDX DEPLOY Logo Generator*\n\n` +
               `Usage: .logo <company_name> <slogan?>\n\n` +
               `Examples:\n` +
               `.logo TechCorp\n` +
               `.logo "Baker DuPont" "Traditional bread"\n` +
               `.logo BlackCoffee "The art of coffee"\n\n` +
-              `?? Available styles:\n` +
-              `� Modern\n` +
-              `� Vintage\n` +
-              `� Minimalist\n` +
-              `� Luxury`
+              `⚡ Available styles:\n` +
+              `� Modern\n` +
+              `� Vintage\n` +
+              `� Minimalist\n` +
+              `� Luxury`
       }, { quoted: msg });
     }
     
@@ -27,7 +27,7 @@ export async function execute(sock, msg, args) {
     
     // Send processing message
     const processingMsg = await sock.sendMessage(from, { 
-      text: "?? *SIGMA MDX DEPLOY* - Creating logo..." 
+      text: "⚡ *SIGMA MDX DEPLOY* - Creating logo..." 
     }, { quoted: msg });
     
     // Using placeholder API for logo generation
@@ -39,14 +39,14 @@ export async function execute(sock, msg, args) {
     // Send the generated logo
     await sock.sendMessage(from, {
       image: { url: logoUrl },
-      caption: `?? *SIGMA MDX DEPLOY Logo Generator*\n\n` +
-               `?? Company: ${companyName}\n` +
-               `?? Slogan: ${slogan}\n` +
-               `?? Style: Modern\n` +
-               `?? Usage: Commercial\n` +
-               `?? Dimensions: 400x200px\n` +
-               `?? Palette: Black & White\n\n` +
-               `?? Tip: For a custom logo, contact a professional designer.`
+      caption: `⚡ *SIGMA MDX DEPLOY Logo Generator*\n\n` +
+               `⚡ Company: ${companyName}\n` +
+               `⚡ Slogan: ${slogan}\n` +
+               `⚡ Style: Modern\n` +
+               `⚡ Usage: Commercial\n` +
+               `⚡ Dimensions: 400x200px\n` +
+               `⚡ Palette: Black & White\n\n` +
+               `⚡ Tip: For a custom logo, contact a professional designer.`
     }, { quoted: processingMsg });
     
   } catch (err) {

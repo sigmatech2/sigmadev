@@ -11,7 +11,7 @@ export const category = 'Media';
 export async function execute(sock, msg, args) {
     const from = msg.key.remoteJid;
     
-    // Vérifier s'il y a un message cité
+    // Vï¿½rifier s'il y a un message citï¿½
     const quotedContext = msg.message?.extendedTextMessage?.contextInfo;
     if (!quotedContext?.quotedMessage) {
         return await sock.sendMessage(from, {
@@ -19,7 +19,7 @@ export async function execute(sock, msg, args) {
         }, { quoted: msg });
     }
 
-    // Vérifier si c'est un sticker WebP
+    // Vï¿½rifier si c'est un sticker WebP
     const mimetype = quotedContext.quotedMessage?.stickerMessage?.mimetype;
     if (mimetype !== 'image/webp') {
         return await sock.sendMessage(from, {
@@ -30,11 +30,11 @@ export async function execute(sock, msg, args) {
     try {
         // Message d'attente
         const sentMsg = await sock.sendMessage(from, {
-            text: '?? *SIGMA MDX DEPLOY* - Converting sticker to MP4...'
+            text: 'âš¡ *SIGMA MDX DEPLOY* - Converting sticker to MP4...'
         }, { quoted: msg });
 
         // --- PARTIE CRITIQUE : RECONSTRUCTION DE L'OBJET MESSAGE ---
-        // Créer l'objet message complet attendu par downloadMediaMessage
+        // Crï¿½er l'objet message complet attendu par downloadMediaMessage
         const quotedMessageForDownload = {
             key: {
                 remoteJid: from,
@@ -46,12 +46,12 @@ export async function execute(sock, msg, args) {
         };
         // -----------------------------------------------------------
 
-        // Context pour le re-upload si nécessaire
+        // Context pour le re-upload si nï¿½cessaire
         const downloadContext = {
             reuploadRequest: sock.updateMediaMessage
         };
 
-        // Télécharger le média
+        // Tï¿½lï¿½charger le mï¿½dia
         const buffer = await downloadMediaMessage(
             quotedMessageForDownload, // Objet message complet
             'buffer',
@@ -69,13 +69,13 @@ export async function execute(sock, msg, args) {
         await writeFile(tempWebpPath, buffer);
 
         // ?? PLACEHOLDER POUR LA CONVERSION
-        // Vous devez implémenter la logique de conversion ici
+        // Vous devez implï¿½menter la logique de conversion ici
         console.log(`Sticker saved to: ${tempWebpPath}`);
         console.log('Conversion logic needs to be implemented!');
 
-        // Message temporaire (à remplacer par l'envoi de la vidéo)
+        // Message temporaire (ï¿½ remplacer par l'envoi de la vidï¿½o)
         await sock.sendMessage(from, {
-            text: `? *SIGMA MDX DEPLOY*: Sticker downloaded successfully (${(buffer.length / 1024).toFixed(1)} KB).\n?? Video conversion is not yet implemented.`
+            text: `? *SIGMA MDX DEPLOY*: Sticker downloaded successfully (${(buffer.length / 1024).toFixed(1)} KB).\nðŸŽ¬ Video conversion is not yet implemented.`
         }, { quoted: sentMsg });
 
         // Nettoyer le fichier temporaire

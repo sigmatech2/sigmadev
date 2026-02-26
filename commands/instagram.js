@@ -1,17 +1,17 @@
 import { igdl } from "ruhend-scraper";
 
-// Stockage des messages déjà traités pour éviter les doublons
+// Stockage des messages dï¿½jï¿½ traitï¿½s pour ï¿½viter les doublons
 const processedMessages = new Set();
 
 export const name = "instagram";
-export const description = "Télécharge des posts, reels ou vidéos Instagram";
-export const category = "?? Téléchargement";
+export const description = "Tï¿½lï¿½charge des posts, reels ou vidï¿½os Instagram";
+export const category = "âš¡ Tï¿½lï¿½chargement";
 
 export async function execute(sock, msg, args) {
   const from = msg.key.remoteJid;
 
   try {
-    // Éviter de traiter le même message plusieurs fois
+    // ï¿½viter de traiter le mï¿½me message plusieurs fois
     if (processedMessages.has(msg.key.id)) return;
     processedMessages.add(msg.key.id);
     setTimeout(() => processedMessages.delete(msg.key.id), 5 * 60 * 1000); // 5 min
@@ -36,15 +36,15 @@ export async function execute(sock, msg, args) {
       return;
     }
 
-    await sock.sendMessage(from, { react: { text: "??", key: msg.key } });
+    await sock.sendMessage(from, { react: { text: "âš¡ ", key: msg.key } });
 
     const downloadData = await igdl(text);
     if (!downloadData?.data?.length) {
-      await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY:? Aucun média trouvé ou le post est privé." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY:? Aucun mï¿½dia trouvï¿½ ou le post est privï¿½." }, { quoted: msg });
       return;
     }
 
-    // Déduplication simple des URLs
+    // Dï¿½duplication simple des URLs
     const uniqueMedia = [];
     const seenUrls = new Set();
     for (const media of downloadData.data) {
@@ -56,11 +56,11 @@ export async function execute(sock, msg, args) {
 
     const mediaToDownload = uniqueMedia.slice(0, 20);
     if (!mediaToDownload.length) {
-      await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY:? Aucun média valide trouvé à télécharger." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY:? Aucun mï¿½dia valide trouvï¿½ ï¿½ tï¿½lï¿½charger." }, { quoted: msg });
       return;
     }
 
-    // Téléchargement et envoi
+    // Tï¿½lï¿½chargement et envoi
     for (let i = 0; i < mediaToDownload.length; i++) {
       const media = mediaToDownload[i];
       const url = media.url;
@@ -71,26 +71,26 @@ export async function execute(sock, msg, args) {
           await sock.sendMessage(from, {
             video: { url },
             mimetype: "video/mp4",
-            caption: "> SIGMA MDX DEPLOY: ? Téléchargement réussi."
+            caption: "> SIGMA MDX DEPLOY: ? Tï¿½lï¿½chargement rï¿½ussi."
           }, { quoted: msg });
         } else {
           await sock.sendMessage(from, {
             image: { url },
-            caption: "> SIGMA MDX DEPLOY: ? Téléchargement réussi."
+            caption: "> SIGMA MDX DEPLOY: ? Tï¿½lï¿½chargement rï¿½ussi."
           }, { quoted: msg });
         }
 
         if (i < mediaToDownload.length - 1) await new Promise(r => setTimeout(r, 1000));
 
       } catch (mediaError) {
-        console.error(`Erreur téléchargement média ${i + 1}:`, mediaError);
+        console.error(`Erreur tï¿½lï¿½chargement mï¿½dia ${i + 1}:`, mediaError);
       }
     }
 
   } catch (error) {
     console.error("? Erreur Instagram:", error);
     await sock.sendMessage(from, { 
-      text: "> SIGMA MDX DEPLOY: ?? Erreur\n> Impossible de traiter le lien Instagram. Réessayez plus tard."
+      text: "> SIGMA MDX DEPLOY: âŒ Erreur\n> Impossible de traiter le lien Instagram. Rï¿½essayez plus tard."
     }, { quoted: msg });
   }
 }

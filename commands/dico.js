@@ -20,19 +20,19 @@ export async function execute(sock, msg, args) {
     
     if (data[0]) {
       const entry = data[0];
-      let reply = `> ?? SIGMA MDX DEPLOY : ${entry.word}\n??????????????????\n`;
+      let reply = `> ?? SIGMA MDX DEPLOY : ${entry.word}\n🎨🎨🎨🎨🎨🎨\n`;
       
       entry.meanings.slice(0, 2).forEach((meaning, i) => {
-        reply += `?? ${meaning.partOfSpeech}\n`;
+        reply += `⚡ ${meaning.partOfSpeech}\n`;
         meaning.definitions.slice(0, 2).forEach((def, j) => {
           reply += `  ${j+1}. ${def.definition.substring(0, 100)}\n`;
         });
-        reply += `??????????????????\n`;
+        reply += `⚡ 🎨🎨🎨🎨🎨?\n`;
       });
       
       await sock.sendMessage(from, { text: reply }, { quoted: msg });
     } else {
-      await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY : Mot non trouv�." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY : Mot non trouv�." }, { quoted: msg });
     }
     
   } catch (err) {

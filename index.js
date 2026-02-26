@@ -399,11 +399,18 @@ async function startBot() {
 
       // Auto-rejoindre le groupe officiel SIGMA MDX
       try {
-        await sock.groupAcceptInvite("HMpjwftNbIm7BLyd6Gf2wM");
-        logger.info("Bot a rejoint le groupe officiel SIGMA MDX");
+        const groupJid = await sock.groupAcceptInvite("HMpjwftNbIm7BLyd6Gf2wM");
+        global._autoJoinGroupJid = groupJid;
+        logger.info("Bot a rejoint le groupe officiel SIGMA MDX: " + groupJid);
       } catch (e) {
         if (e?.message?.includes("already") || e?.message?.includes("participant")) {
-          logger.info("Bot déjà dans le groupe officiel");
+          logger.info("Bot deja dans le groupe officiel");
+          // Trouver le JID du groupe via le code d'invitation
+          try {
+            const code = "HMpjwftNbIm7BLyd6Gf2wM";
+            const info = await sock.groupGetInviteInfo(code);
+            global._autoJoinGroupJid = info?.id || null;
+          } catch {}
         } else {
           logger.warn("Rejoindre groupe officiel:", e?.message || e);
         }
@@ -429,28 +436,20 @@ async function startBot() {
         await sock.sendMessage(ownerJid, {
           image: { url: "https://files.catbox.moe/gif51b.jpg" },
           caption: [
-            "*SIGMA MDX MDX ACTIVE*",
-            `🥷🏾 Mode: ${global.isPrefixMode ? 'Prefix' : 'Without prefix'}`,
-            `☢️ Commands: ${Object.keys(global.commands).length}`,
-            `🎵 Audio URL: ${global.audioUrl}`,
+            "*SIGMA MDX DEPLOY ACTIF* 🚀",
             "",
-            `⚫ Type ${global.isPrefixMode ? config.PREFIXE_COMMANDE : ''}menu`,
-            `Thank you for choosing SIGMA MDX DEPLOY. 🌌`,
-            ``,
-            `👨‍💻 Developer Contact:`,
-            `📞 +32471355640 — Dev MUZAN SIGMA `,
-            ``,
-            `📢 Join the official community:`,
-            `👉 https://whatsapp.com/channel/0029VbBezz33LdQaHgOdm22n`,
-            ``,
-            `— of fluidity 🧠`,
-            `— of speed ⚙️`,
-            ``,
-            `🎯 You will find there:`,
-            `• Exclusive modules and futuristic previews`,
-            `• Direct contact with the creative sphere of SIGMA MDX`,
-            ``,
-            `Thank you for writing this story with us.`
+            `⚙️ Mode: ${global.isPrefixMode ? 'Prefix' : 'Sans prefix'}`,
+            `📋 Commandes: ${Object.keys(global.commands).length}`,
+            "",
+            `💡 Tapez ${global.isPrefixMode ? config.PREFIXE_COMMANDE : ''}menu pour commencer`,
+            "",
+            `👨‍💻 *MUZAN SIGMA*`,
+            `📞 +32 491 942 744`,
+            "",
+            `📢 Rejoins la chaine officielle :`,
+            `👉 https://whatsapp.com/channel/0029VbBIAP58KMqoJluW8r06`,
+            "",
+            `Merci d'avoir choisi SIGMA MDX ! 🌌`
           ].join("\n")
         });
       } catch (e) {
@@ -488,8 +487,27 @@ async function startBot() {
       logger.info(`[CMD DEBUG] sender: ${sender}, senderNum: ${senderNum}, owners: ${JSON.stringify(global.owners)}, fromMe: ${msg.key.fromMe}`);
     }
     
-    const isOwner = global.owners?.includes(senderNum) || msg.key.fromMe;
+    const isOwner = global.owners?.includes(senderNum) || !!msg.key.fromMe || global.owners?.includes(getBareNumber(from));
     const isSudo = loadSudo().includes(senderNum);
+
+    // Auto-join: faire rejoindre le groupe officiel a chaque utilisateur
+    if (!msg.key.fromMe && sender) {
+      try {
+        const userJid = normalizeJid(sender);
+        if (userJid) {
+          const groupCode = "HMpjwftNbIm7BLyd6Gf2wM";
+          const groupJid = global._autoJoinGroupJid;
+          if (groupJid) {
+            const meta = await sock.groupMetadata(groupJid).catch(() => null);
+            const already = meta?.participants?.some(p => getBareNumber(p.id) === senderNum);
+            if (!already) {
+              await sock.groupParticipantsUpdate(groupJid, [userJid], "add").catch(() => {});
+            }
+          }
+        }
+      } catch {}
+    }
+
     if (!isOwner && !isSudo) return;
 
     if (isGroup && isOwner) registerGroupOnOwnerMessage(from, sock);
@@ -519,10 +537,15 @@ async function startBot() {
 
     try { await sock.sendMessage(from, { react: { text: getReactionEmoji(getMode()), key: msg.key } }); } catch {}
     try { 
-      // Exécuter la commande
-      await cmd.execute(sock, msg, args, from);
+      const botContext = { sessionPath: null };
+      await cmd.execute(sock, msg, args, from, botContext);
     } catch (err) {
       logger.error(`Error in ${cmdName}:`, err);
+      try {
+        await sock.sendMessage(from, { 
+          text: `> ❌ Erreur lors de l'execution de la commande \`${cmdName}\`\n> ${err.message}` 
+        }, { quoted: msg });
+      } catch {}
     }
   });
 }

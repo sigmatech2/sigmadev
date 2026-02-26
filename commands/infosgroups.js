@@ -26,7 +26,7 @@ export async function execute(sock, msg, args) {
     const totalMembers = participants.length;
 
     // Membre le plus actif
-    let mostActive = "Aucune donnée";
+    let mostActive = "Aucune donnï¿½e";
     let activeUser = null;
     const recentMsgs = sock.msgs?.[from] || [];
     if (recentMsgs.length > 0) {
@@ -43,30 +43,30 @@ export async function execute(sock, msg, args) {
       activeUser = mostActiveId;
     }
 
-    // Créateur
+    // Crï¿½ateur
     let creatorText;
     if (owner) {
       const creatorInGroup = participants.find(p => p.id === owner);
-      creatorText = creatorInGroup ? `@${owner.split("@")[0]}` : "> SIGMA MDX DEPLOY ?? Créateur absent";
+      creatorText = creatorInGroup ? `@${owner.split("@")[0]}` : "> SIGMA MDX DEPLOY ?? Crï¿½ateur absent";
     } else {
       creatorText = "Non disponible";
     }
 
     // === Construction du message au style SIGMA MDX MD avec '>' devant chaque ligne ===
     let infoText = 
-`> SIGMA MDX DEPLOY: ?? Infos du groupe
+`> SIGMA MDX DEPLOY: â„¹ï¸ Infos du groupe
 
 > ?? Nom du groupe       : ${groupName}
-> ?? Créateur            : ${creatorText}
+> ?? Crï¿½ateur            : ${creatorText}
 
-> ??? Administrateurs     : ${adminMentions.join(", ")}
+> ?ðŸ‘‘ Administrateurs     : ${adminMentions.join(", ")}
 
-> ?? Membres présents    : ${totalMembers}
-> ?? Date de création    : ${new Date(creationDate * 1000).toLocaleString()}
+> ?? Membres prï¿½sents    : ${totalMembers}
+> ?? Date de crï¿½ation    : ${new Date(creationDate * 1000).toLocaleString()}
 
 > Dev by SIGMA MDX`;
 
-    // Mentions des admins + membre actif + créateur
+    // Mentions des admins + membre actif + crï¿½ateur
     const mentions = [
       ...admins.map(a => a.id),
       ...(activeUser ? [activeUser] : []),
@@ -77,6 +77,6 @@ export async function execute(sock, msg, args) {
 
   } catch (e) {
     console.error("Erreur infosgroups:", e);
-    await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY: ?? Impossible de récupérer les informations du groupe." });
+    await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY: ?? Impossible de rï¿½cupï¿½rer les informations du groupe." });
   }
 }

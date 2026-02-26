@@ -8,7 +8,7 @@ export async function execute(sock, msg, args) {
   
   if (!args.length) {
     return await sock.sendMessage(from, { 
-      text: "?? *SIGMA MDX DEPLOY StyleText*\n\n" +
+      text: "⚡ *SIGMA MDX DEPLOY StyleText*\n\n" +
             "Usage: .styletext <text>\n" +
             "Alias: .style <text>\n\n" +
             "Example: .styletext Hello\n\n" +
@@ -21,14 +21,14 @@ export async function execute(sock, msg, args) {
   try {
     // Message d'attente
     const sentMsg = await sock.sendMessage(from, { 
-      text: "?? *SIGMA MDX DEPLOY* - Generating text styles..." 
+      text: "⚡ *SIGMA MDX DEPLOY* - Generating text styles..." 
     }, { quoted: msg });
 
-    // G�n�rer les variations de texte
+    // G�n�rer les variations de texte
     const styles = generateTextStyles(text);
     
-    // Formater la r�ponse
-    let response = `?? *SIGMA MDX DEPLOY StyleText*\n\n` +
+    // Formater la r�ponse
+    let response = `⚡ *SIGMA MDX DEPLOY StyleText*\n\n` +
                    `Original: ${text}\n\n`;
     
     styles.forEach((style, index) => {
@@ -48,7 +48,7 @@ export async function execute(sock, msg, args) {
   }
 }
 
-// Fonction pour g�n�rer les styles de texte
+// Fonction pour g�n�rer les styles de texte
 function generateTextStyles(text) {
   return [
     { name: "Uppercase", result: text.toUpperCase() },
@@ -87,6 +87,6 @@ function vaporwaveText(text) {
 }
 
 function getEmoji(number) {
-  const emojis = ["1??", "2??", "3??", "4??", "5??", "6??"];
-  return emojis[number - 1] || "??";
+  const emojis = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣"];
+  return emojis[number - 1] || "⚡ ";
 }

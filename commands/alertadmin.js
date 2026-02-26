@@ -17,7 +17,7 @@ export async function execute(sock, msg, args) {
     
     if (!from.endsWith("@g.us")) {
       await sock.sendMessage(from, { 
-        text: "? Cette commande est réservée aux groupes." 
+        text: "? Cette commande est rï¿½servï¿½e aux groupes." 
       }, { quoted: msg });
       return;
     }
@@ -33,16 +33,16 @@ export async function execute(sock, msg, args) {
 
     if (!isOwner && !isSudo && !isAdmin) {
       await sock.sendMessage(from, { 
-        text: "? Accès refusé. Admin, owner ou sudo requis." 
+        text: "? Accï¿½s refusï¿½. Admin, owner ou sudo requis." 
       }, { quoted: msg });
       return;
     }
 
     const arg = args[0]?.toLowerCase();
     
-    if (!arg || !["on", "off", "état", "status", "info", "help"].includes(arg)) {
+    if (!arg || !["on", "off", "ï¿½tat", "status", "info", "help"].includes(arg)) {
       const groupProtections = getGroupProtections(from);
-      const current = groupProtections?.alertAdmin ? "?? Activé" : "?? Désactivé";
+      const current = groupProtections?.alertAdmin ? "âœ… Activï¿½" : "âš¡ Dï¿½sactivï¿½";
       
       await sock.sendMessage(from, { 
         text: `> SIGMA MDX DEPLOY: AlertAdmin ${current}`
@@ -54,51 +54,51 @@ export async function execute(sock, msg, args) {
       setGroupProtection(from, "alertAdmin", true);
       
       await sock.sendMessage(from, { 
-        text: `> SIGMA MDX DEPLOY: AlertAdmin ?? ACTIVÉ
+        text: `> SIGMA MDX DEPLOY: AlertAdmin âœ… ACTIVï¿½
 
-? Alertes détaillées activées pour les changements d'administrateurs.`
+? Alertes dï¿½taillï¿½es activï¿½es pour les changements d'administrateurs.`
       }, { quoted: msg });
       
     } else if (arg === "off") {
       setGroupProtection(from, "alertAdmin", false);
       
       await sock.sendMessage(from, { 
-        text: `> SIGMA MDX DEPLOY: AlertAdmin ?? DÉSACTIVÉ
+        text: `> SIGMA MDX DEPLOY: AlertAdmin ?? Dï¿½SACTIVï¿½
 
-? Les alertes de promotion/révocation sont désactivées.`
+? Les alertes de promotion/rï¿½vocation sont dï¿½sactivï¿½es.`
       }, { quoted: msg });
       
-    } else if (arg === "état" || arg === "status" || arg === "info") {
+    } else if (arg === "ï¿½tat" || arg === "status" || arg === "info") {
       const groupProtections = getGroupProtections(from);
-      const current = groupProtections?.alertAdmin ? "?? Activé" : "?? Désactivé";
+      const current = groupProtections?.alertAdmin ? "âœ… Activï¿½" : "âš¡ Dï¿½sactivï¿½";
       
-      const configInfo = `• Fonction : Alertes détaillées admin
-• État : ${current}
-• Alertes : Groupe + Propriétaire + Mentions admin
-• Types : Promote (? admin) et Demote (? membre)
-• Mentions : Cible + Acteur + Admins actuels
-• Heure : Incluse avec fuseau horaire
-• Réactions : Emoji selon l'action`;
+      const configInfo = `ï¿½ Fonction : Alertes dï¿½taillï¿½es admin
+ï¿½ ï¿½tat : ${current}
+ï¿½ Alertes : Groupe + Propriï¿½taire + Mentions admin
+ï¿½ Types : Promote (? admin) et Demote (? membre)
+ï¿½ Mentions : Cible + Acteur + Admins actuels
+ï¿½ Heure : Incluse avec fuseau horaire
+ï¿½ Rï¿½actions : Emoji selon l'action`;
 
       await sock.sendMessage(from, {
         text: `> SIGMA MDX DEPLOY - AlertAdmin
 
-?? ÉTAT ET CONFIGURATION
+?? ï¿½TAT ET CONFIGURATION
 
 ${configInfo}
 
-?? Commandes :
-• .alertadmin on - Active
-• .alertadmin off - Désactive
-• .alertadmin status - Cette info
+âš™ï¸ Commandes :
+ï¿½ .alertadmin on - Active
+ï¿½ .alertadmin off - Dï¿½sactive
+ï¿½ .alertadmin status - Cette info
 
 ?? Alias : .aa, .adminalert, .promotealert
 
-?? Différence avec warnAdmin :
-• Messages plus détaillés et formatés
-• Mentions supplémentaires des admins
-• Heure précise de l'événement
-• Notification au propriétaire`
+?? Diffï¿½rence avec warnAdmin :
+ï¿½ Messages plus dï¿½taillï¿½s et formatï¿½s
+ï¿½ Mentions supplï¿½mentaires des admins
+ï¿½ Heure prï¿½cise de l'ï¿½vï¿½nement
+ï¿½ Notification au propriï¿½taire`
       }, { quoted: msg });
       
     } else if (arg === "help") {
@@ -106,23 +106,23 @@ ${configInfo}
         text: `> SIGMA MDX DEPLOY - Aide AlertAdmin
 
 ?? QU'EST-CE QUE C'EST ?
-AlertAdmin est un système de notification avancé pour les changements d'administrateurs.
+AlertAdmin est un systï¿½me de notification avancï¿½ pour les changements d'administrateurs.
 
 ?? QUE FAIT-IL ?
-1. Détecte les promotions (promote) et révocations (demote)
-2. Envoie une alerte détaillée dans le groupe
-3. Mentionne la personne affectée et celle qui a agi
-4. Avertit le propriétaire du bot en privé
+1. Dï¿½tecte les promotions (promote) et rï¿½vocations (demote)
+2. Envoie une alerte dï¿½taillï¿½e dans le groupe
+3. Mentionne la personne affectï¿½e et celle qui a agi
+4. Avertit le propriï¿½taire du bot en privï¿½
 5. Mentionne tous les administrateurs actuels
 
 ?? CONFIGURATION :
-• Activé/désactivé par groupe
-• Fonctionne seulement si le bot est admin
-• Inclut l'heure exacte (fuseau Afrique/Alger)
-• Messages formatés avec emojis
+ï¿½ Activï¿½/dï¿½sactivï¿½ par groupe
+ï¿½ Fonctionne seulement si le bot est admin
+ï¿½ Inclut l'heure exacte (fuseau Afrique/Alger)
+ï¿½ Messages formatï¿½s avec emojis
 
 ?? REMARQUE :
-Le bot doit être administrateur pour envoyer les alertes dans le groupe.`
+Le bot doit ï¿½tre administrateur pour envoyer les alertes dans le groupe.`
       }, { quoted: msg });
     }
 

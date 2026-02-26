@@ -8,7 +8,7 @@ export const name = "down-url";
 export async function execute(sock, msg, args) {
   const from = msg.key.remoteJid;
 
-  // Vérifier que l'utilisateur a bien entré une URL
+  // Vï¿½rifier que l'utilisateur a bien entrï¿½ une URL
   const url = args[0];
   if (!url) {
     return await sock.sendMessage(from, {
@@ -18,14 +18,14 @@ export async function execute(sock, msg, args) {
 
   try {
     await sock.sendMessage(from, {
-      text: "> SIGMA MDX DEPLOY:? ??'?? ??????????....??????????"
+      text: "> SIGMA MDX DEPLOY:? âš¡'âš¡ ðŸŽ¨ðŸŽ¨ðŸŽ¨?....ðŸŽ¨ðŸŽ¨?? âš¡"
     }, { quoted: msg });
 
-    // Téléchargement du contenu avec axios
+    // Tï¿½lï¿½chargement du contenu avec axios
     const response = await axios.get(url, { responseType: "arraybuffer" });
     const buffer = Buffer.from(response.data, "binary");
 
-    // Déterminer le type MIME
+    // Dï¿½terminer le type MIME
     const contentType = response.headers["content-type"] || mime.lookup(url) || "application/octet-stream";
     const extension = mime.extension(contentType) || "bin";
 
@@ -36,28 +36,28 @@ export async function execute(sock, msg, args) {
     // Sauvegarde temporaire
     fs.writeFileSync(filePath, buffer);
 
-    // Déterminer le type de média à envoyer
+    // Dï¿½terminer le type de mï¿½dia ï¿½ envoyer
     let messageOptions = {};
     if (contentType.startsWith("image/")) {
-      messageOptions = { image: fs.readFileSync(filePath), caption: `?? *Fichier image téléchargé depuis :*\n${url}` };
+      messageOptions = { image: fs.readFileSync(filePath), caption: `âš¡ *Fichier image tï¿½lï¿½chargï¿½ depuis :*\n${url}` };
     } else if (contentType.startsWith("video/")) {
-      messageOptions = { video: fs.readFileSync(filePath), caption: `?? *Vidéo téléchargée depuis :*\n${url}` };
+      messageOptions = { video: fs.readFileSync(filePath), caption: `âš¡ *Vidï¿½o tï¿½lï¿½chargï¿½e depuis :*\n${url}` };
     } else if (contentType.startsWith("audio/")) {
       messageOptions = { audio: fs.readFileSync(filePath), mimetype: contentType, ptt: false };
     } else {
       messageOptions = { document: fs.readFileSync(filePath), mimetype: contentType, fileName };
     }
 
-    // Envoi du média
+    // Envoi du mï¿½dia
     await sock.sendMessage(from, messageOptions, { quoted: msg });
 
-    // Supprimer le fichier temporaire après envoi
+    // Supprimer le fichier temporaire aprï¿½s envoi
     fs.unlinkSync(filePath);
 
   } catch (err) {
     console.error("? Erreur down-url :", err);
     await sock.sendMessage(from, {
-      text: "> SIGMA MDX DEPLOY:? *Erreur lors du téléchargement.*\nVérifie que le lien est valide et accessible publiquement."
+      text: "> SIGMA MDX DEPLOY:? *Erreur lors du tï¿½lï¿½chargement.*\nVï¿½rifie que le lien est valide et accessible publiquement."
     }, { quoted: msg });
   }
 }

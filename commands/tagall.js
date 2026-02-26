@@ -6,7 +6,7 @@ export async function execute(sock, msg, args) {
     const participants = groupMetadata.participants || [];
     const mentions = participants.map(p => p.id);
 
-    // Décoration des mentions avec style SIGMA MDX MDX
+    // Dï¿½coration des mentions avec style SIGMA MDX MDX
     const decoratedMentions = participants
       .map(p => `> ?@${p.id.split("@")[0]}`)
       .join("\n");
@@ -37,7 +37,7 @@ export async function execute(sock, msg, args) {
       "https://files.catbox.moe/s0opn7.jpg"
     ];
 
-    // Choix aléatoire d'une image
+    // Choix alï¿½atoire d'une image
     const randomImage = images[Math.floor(Math.random() * images.length)];
 
     // Texte principal avec style menu
@@ -56,7 +56,7 @@ ${decoratedMentions}
     }, { quoted: msg });
 
   } catch (err) {
-    console.error("_?SIGMA MDX MDX??:_ ? Erreur tagall :", err);
+    console.error("_âš¡SIGMA MDX MDXâš¡:_ ? Erreur tagall :", err);
     await sock.sendMessage(msg.key.remoteJid, {
       text: "> ?? SIGMA MDX DEPLOY : Impossible de taguer tous les membres."
     }, { quoted: msg });

@@ -35,10 +35,10 @@ export async function execute(sock, m, args) {
       jid,
       {
         text:
-`?? *Lyrics Found*
+`⚡ *Lyrics Found*
 
 ?? Artist: ${artist}
-?? Song: ${title}
+🎵 Song: ${title}
 
 ${lyrics}`
       },

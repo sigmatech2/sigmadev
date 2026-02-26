@@ -6,7 +6,7 @@ export async function execute(sock, msg, args) {
   try {
     if (!args.length) {
       await sock.sendMessage(from, { 
-        text: "> ??? SIGMA MDX DEPLOY : Usage: !podcast <sujet>\nEx: !podcast intelligence artificielle" 
+        text: "> 🎨 SIGMA MDX DEPLOY : Usage: !podcast <sujet>\nEx: !podcast intelligence artificielle" 
       }, { quoted: msg });
       return;
     }
@@ -38,7 +38,7 @@ export async function execute(sock, msg, args) {
     await sock.sendMessage(from, {
       audio: audioBuffer,
       mimetype: 'audio/mpeg',
-      caption: `> ??? SIGMA MDX DEPLOY : Podcast\nSujet: ${topic}`
+      caption: `> 🎨 SIGMA MDX DEPLOY : Podcast\nSujet: ${topic}`
     }, { quoted: msg });
     
   } catch (err) {

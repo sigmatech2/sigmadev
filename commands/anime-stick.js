@@ -7,7 +7,7 @@ export async function execute(sock, msg, args) {
   
   if (!args || args.length === 0) {
     return await sock.sendMessage(from, { 
-      text: "?? *SIGMA MDX DEPLOY ATTP*\n\n" +
+      text: "âš¡ *SIGMA MDX DEPLOY ATTP*\n\n" +
             "Usage: .attp <text>\n" +
             "Example: .attp Hello World\n\n" +
             "Generates animated sticker from text"
@@ -16,7 +16,7 @@ export async function execute(sock, msg, args) {
 
   const text = encodeURIComponent(args.join(' '));
   
-  // Vérification de la longueur du texte
+  // Vï¿½rification de la longueur du texte
   if (text.length > 100) {
     return await sock.sendMessage(from, { 
       text: "? *SIGMA MDX DEPLOY*: Text too long\n" +
@@ -36,7 +36,7 @@ export async function execute(sock, msg, args) {
       `https://api.erdwpe.com/api/maker/attp?text=${text}`
     ];
 
-    // Utiliser la première API (sans clé API)
+    // Utiliser la premiï¿½re API (sans clï¿½ API)
     const stickerUrl = `https://api.erdwpe.com/api/maker/attp?text=${text}`;
     
     // Envoyer le sticker

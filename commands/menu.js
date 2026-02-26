@@ -96,56 +96,63 @@ const MANUAL_CATEGORIES = [
   {
     key: "download",
     title: "Download Menu",
-    names: ["play", "youtube", "tiktok", "instagram", "apk", "itunes", "podcast", "down-url", "url"]
+    names: ["play", "youtube", "tiktok", "instagram", "apk", "itunes", "podcast", "down-url", "url", "lyrics", "lyrics2", "lyrictts"]
   },
   {
     key: "converter",
     title: "Converter Menu",
-    names: ["sticker", "photo", "tts", "tomp4", "vv", "vv2", "take", "img"]
+    names: ["sticker", "photo", "tts", "tomp4", "vv", "vv2", "take", "img", "static-stick", "anime-stick", "telegram-stick"]
   },
   {
     key: "ai",
     title: "AI Menu",
-    names: ["ai", "openai", "deepseek", "imagine", "k-video"]
+    names: ["ai", "openai", "deepseek", "imagine", "k-video", "sigmachat", "sigmavoice", "SIGMA MDX", "SIGMA MDXts"]
   },
   {
     key: "tools",
     title: "Tools Menu",
-    names: ["calc", "translate", "meteo", "ping", "alive", "qr", "ssweb", "glow", "fancy", "time", "news", "fact"]
+    names: [
+      "calc", "translate", "meteo", "ping", "alive", "qr", "ssweb", "glow",
+      "fancy", "time", "news", "fact", "definition", "dico", "langcode",
+      "countryinfos", "horoscope", "quote", "animequote", "styletext",
+      "textmaker", "textpro", "logo", "whois", "device", "infos", "save"
+    ]
+  },
+  {
+    key: "search",
+    title: "Search Menu",
+    names: ["anime", "manga", "film", "artist", "car", "muscu", "cours", "soulmate", "hentai"]
   },
   {
     key: "group",
     title: "Group Menu",
     names: [
-      "add",
-      "kick",
-      "promote",
-      "demote",
-      "tagall",
-      "hidetag",
-      "welcome",
-      "goodbye",
-      "removemembers",
-      "removeadmins",
-      "removeall2",
-      "revoke",
-      "gclink",
-      "ginfo",
-      "lockgc",
-      "unlockgc",
-      "mute",
-      "unmute",
-      "purge",
-      "setgname",
-      "setgdesc",
-      "setppg",
-      "settimeg"
+      "add", "kick", "kickall", "promote", "promoteall", "demote", "demoteall",
+      "tagall", "hidetag", "tag", "tagadmin", "welcome", "goodbye",
+      "removemembers", "removeadmins", "removeall2", "revoke", "gclink",
+      "ginfo", "infosgroups", "lockgc", "unlockgc", "mute", "unmute",
+      "mute-time", "purge", "setgname", "setgdesc", "setppg", "settimeg",
+      "gpass", "listonline", "alertadmin"
+    ]
+  },
+  {
+    key: "protection",
+    title: "Protection Menu",
+    names: [
+      "antilink", "antibot", "antisticker", "antivideo", "antiaudio",
+      "antimessage", "antipromote", "autoblock", "autoreact", "autovv",
+      "protectionstate"
     ]
   },
   {
     key: "owner",
     title: "Owner/Sudo Menu",
-    names: ["owner", "setsudo", "delsudo", "listsudo", "setbrand", "setprefix"]
+    names: [
+      "owner", "setsudo", "delsudo", "listsudo", "setbrand", "setprefix",
+      "prefix", "mode", "setpp", "block", "unblock", "join", "left",
+      "delete", "lid", "audiorespons", "respons", "setrespons",
+      "baiseall", "writetoall", "principal", "wasted"
+    ]
   },
   {
     key: "bug",

@@ -7,7 +7,7 @@ export async function execute(sock, msg, args) {
   
   if (!args || args.length === 0) {
     return await sock.sendMessage(from, { 
-      text: "??? *SIGMA MDX DEPLOY TTP*\n\n" +
+      text: "âš¡ ? *SIGMA MDX DEPLOY TTP*\n\n" +
             "Usage: .ttp <text>\n" +
             "Example: .ttp Hello World\n\n" +
             "Creates a text sticker (static image)"
@@ -16,7 +16,7 @@ export async function execute(sock, msg, args) {
 
   const text = encodeURIComponent(args.join(' '));
   
-  // Vérification de la longueur
+  // Vï¿½rification de la longueur
   if (text.length > 50) {
     return await sock.sendMessage(from, { 
       text: "? *SIGMA MDX DEPLOY*: Text too long\n" +
@@ -36,7 +36,7 @@ export async function execute(sock, msg, args) {
       `https://api.lolhuman.xyz/api/ttp?apikey=YOUR_API_KEY&text=${text}`
     ];
 
-    // Utiliser la première API (sans clé)
+    // Utiliser la premiï¿½re API (sans clï¿½)
     const imageUrl = `https://api.erdwpe.com/api/maker/texttopng?text=${text}`;
     
     // Envoyer l'image comme sticker

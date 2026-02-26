@@ -13,7 +13,7 @@ export async function execute(sock, msg, args) {
   const from = msg.key.remoteJid;
 
   try {
-    // Vérification de l'URL
+    // Vï¿½rification de l'URL
     if (!args[0]) {
       await sock.sendMessage(from, {
         text: `> SIGMA MDX DEPLOY: ?? Veuillez fournir le lien du pack Telegram.\n\n> Exemple : .tg https://t.me/addstickers/Porcientoreal`
@@ -32,10 +32,10 @@ export async function execute(sock, msg, args) {
     // Extraction du nom du pack
     const packName = url.replace("https://t.me/addstickers/", "");
 
-    // Token Telegram (?? à remplacer par le tien)
+    // Token Telegram (?? ï¿½ remplacer par le tien)
     const botToken = "7801479976:AAGuPL0a7kXXBYz6XUSR_ll2SR5V_W6oHl4";
 
-    // Requête API Telegram
+    // Requï¿½te API Telegram
     const res = await fetch(`https://api.telegram.org/bot${botToken}/getStickerSet?name=${encodeURIComponent(packName)}`);
     const data = await res.json();
 
@@ -44,10 +44,10 @@ export async function execute(sock, msg, args) {
     const stickers = data.result.stickers;
     await sock.sendMessage(from, {
       text: `> SIGMA MDX DEPLOY
-> +---- STICKERS TROUVÉS ----+
-> ? Pack : ${data.result.title}
-> ? Total : ${stickers.length}
-> ? Conversion en cours...
+> +---- STICKERS TROUVï¿½S ----+
+> âŒ Pack : ${data.result.title}
+> âŒ Total : ${stickers.length}
+> âŒ Conversion en cours...
 > +-----------------------+`
     }, { quoted: msg });
 
@@ -61,7 +61,7 @@ export async function execute(sock, msg, args) {
         const sticker = stickers[i];
         const fileId = sticker.file_id;
 
-        // Récupération du fichier
+        // Rï¿½cupï¿½ration du fichier
         const info = await (await fetch(`https://api.telegram.org/bot${botToken}/getFile?file_id=${fileId}`)).json();
         if (!info.ok) continue;
 
@@ -87,12 +87,12 @@ export async function execute(sock, msg, args) {
         const img = new webp.Image();
         await img.load(webpBuffer);
 
-        // Métadonnées EXIF
+        // Mï¿½tadonnï¿½es EXIF
         const metadata = {
           "sticker-pack-id": crypto.randomBytes(32).toString("hex"),
           "sticker-pack-name": "By",
           "sticker-pack-publisher": "SIGMA MDX DEPLOY",
-          "emojis": sticker.emoji ? [sticker.emoji] : ["??"]
+          "emojis": sticker.emoji ? [sticker.emoji] : ["âš¡ "]
         };
 
         const exifAttr = Buffer.from([0x49,0x49,0x2A,0x00,0x08,0x00,0x00,0x00,0x01,0x00,0x41,0x57,0x07,0x00,0x00,0x00,0x00,0x00,0x16,0x00,0x00,0x00]);
@@ -118,17 +118,17 @@ export async function execute(sock, msg, args) {
 
     await sock.sendMessage(from, {
       text: `> SIGMA MDX DEPLOY
-> +---- CONVERSION TERMINÉE ----+
-> ? Pack : ${data.result.title}
-> ? Succès : ${success}/${stickers.length}
-> ? Statut : ? Terminé
+> +---- CONVERSION TERMINï¿½E ----+
+> âŒ Pack : ${data.result.title}
+> âŒ Succï¿½s : ${success}/${stickers.length}
+> âŒ Statut : ? Terminï¿½
 > +--------------------------+`
     }, { quoted: msg });
 
   } catch (err) {
     console.error("Erreur tg :", err);
     await sock.sendMessage(from, {
-      text: `> ?? SIGMA MDX DEPLOY: Échec du téléchargement.\n> Vérifie ton lien et réessaie.`
+      text: `> ?? SIGMA MDX DEPLOY: ï¿½chec du tï¿½lï¿½chargement.\n> Vï¿½rifie ton lien et rï¿½essaie.`
     }, { quoted: msg });
   }
 }

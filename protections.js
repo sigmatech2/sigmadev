@@ -1,4 +1,4 @@
-﻿import chalk from "chalk";
+import chalk from "chalk";
 import axios from "axios";
 import { downloadContentFromMessage } from "@whiskeysockets/baileys";
 import { getGroupProtections } from "./groupManager.js";
@@ -30,19 +30,19 @@ const getRandomImage = () => WELCOME_IMAGES[Math.floor(Math.random() * WELCOME_I
 
 // =================== RÉACTIONS ===================
 const REACTIONS = {
-  antiMessage: "??",
-  antiLink: "??",
-  antiBot: "??",
-  antiSticker: "???",
-  antiVoice: "??",
-  antiVideo: "??",
-  welcome: "??",
-  goodbye: "?",
-  antiPromote: "??",
-  antiSpam: "??"
+  antiMessage: "🚫",
+  antiLink: "🔗",
+  antiBot: "🤖",
+  antiSticker: "🎨",
+  antiVoice: "🔇",
+  antiVideo: "📵",
+  welcome: "👋",
+  goodbye: "💔",
+  antiPromote: "⛔",
+  antiSpam: "🛡️"
 };
 
-const RANDOM_REACTIONS = ["??", "??", "??", "??", "??", "??", "??", "??", "?", "??", "??", "??", "??"];
+const RANDOM_REACTIONS = ["👍","❤️","😂","😮","😢","🙏","🔥","🎉","💯","⚡","🌟","✨","💪"];
 
 // =================== LOGGER ===================
 class ProtectionLogger {
@@ -232,12 +232,12 @@ export function autoVV(sock) {
         if (buffer.length > 0) {
           const caption = options.caption 
             ? `\( {options.caption}\n\n?? De : @ \){getBareNumber(sender)}`
-            : `?? De : @${getBareNumber(sender)}`;
+            : `⚡ De : @${getBareNumber(sender)}`;
 
           await sock.sendMessage(from, { [mediaType]: buffer, ...options, caption }, { quoted: msg });
           
           if (global.config?.autoVV?.sendReaction !== false) {
-            await sock.sendMessage(from, { react: { text: "???????", key: msg.key } }).catch(() => {});
+            await sock.sendMessage(from, { react: { text: "⚡ 🎨 ⚡", key: msg.key } }).catch(() => {});
           }
           
           ProtectionLogger.log('AUTO-VV', `Média ${mediaType} récupéré`, sender, from, { size: buffer.length });
@@ -301,7 +301,7 @@ export function antipromote1(sock) {
 
 ?? Les deux ont été rétrogradés automatiquement.
 
-?? Groupe : ${groupName}
+👥 Groupe : ${groupName}
 ?? ${time}`;
 
         await sock.sendMessage(groupId, { text: alertText, mentions: [promotedUser, promoter].filter(Boolean) });
@@ -317,7 +317,7 @@ export function antipromote1(sock) {
         if (ownerNumber) {
           const ownerJid = ownerNumber + "@s.whatsapp.net";
           await sock.sendMessage(ownerJid, {
-            text: `?? *ANTI-PROMOTE DÉCLENCHÉ*\n\n?? @\( {promotedNum}\n?? Par : @ \){promoterNum}\n?? \( {groupName}\n?? \){time}\n\n?? Démotés automatiquement.`,
+            text: `⚡ *ANTI-PROMOTE DÉCLENCHÉ*\n\n👤 @\( {promotedNum}\n?? Par : @ \){promoterNum}\n?? \( {groupName}\n?? \){time}\n\n?? Démotés automatiquement.`,
             mentions: [promotedUser, promoter].filter(Boolean)
           }).catch(() => {});
         }
@@ -435,7 +435,7 @@ export function antiBot(sock) {
         }
 
         await sock.sendMessage(from, {
-          text: `> SIGMA MDX DEPLOY: ?? Bot détecté et neutralisé !\n\n@\( {getBareNumber(sender)} kické pour message automatisé.\nPréfixe détecté : \` \){firstChar}\``,
+          text: `> SIGMA MDX DEPLOY: 🤖 Bot détecté et neutralisé !\n\n@\( {getBareNumber(sender)} kické pour message automatisé.\nPréfixe détecté : \` \){firstChar}\``,
           mentions: [sender]
         });
 
@@ -741,13 +741,13 @@ export function welcome(sock) {
         await sock.sendMessage(update.id, {
           image: { url: randomImg },
           caption: 
-`> ?????? ? SIGMA MDX-DEPLOY ? ?????
-> ? ?? @${getBareNumber(participant)} 
-> ? ?? Bienvenue dans *${groupName}* !
-> ? 
-> ? ?? Tu es le ${memberCount}? membre
-> ? Présente-toi 
-> ????????? ? ? ? ?????????`,
+`> 🎨🎨 ? SIGMA MDX-DEPLOY ? 🎨??
+> ❌ 👤 @${getBareNumber(participant)} 
+> ❌ 👋 Bienvenue dans *${groupName}* !
+> ❌ 
+> ❌ ?? Tu es le ${memberCount}? membre
+> ❌ Présente-toi 
+> 🎨🎨🎨 ? ? ? 🎨🎨? ⚡`,
           mentions: [participant]
         });
 
@@ -777,19 +777,19 @@ export function goodbye(sock) {
         const actorNum = update.actor ? getBareNumber(update.actor) : null;
 
         const goodbyeText = wasKicked 
-          ? `> ?????? ? SIGMA MDX-DEPLOY ? ??????
-> ? ?? @${getBareNumber(participant)} 
-> ? ? Expulsé du groupe !
-> ? ???? Par : @${actorNum}
-> ? ?? Membres restants : ${memberCount}
-> ????????? ? ? ? ????????`
-          : `> ??????? ? SIGMA MDX-DEPLOY ? ???????
-> ? ?? @${getBareNumber(participant)} 
-> ? ? A quitté le groupe
-> ? ?? Membres restants : ${memberCount}
-> ? 
-> ? ?? C'est toi qui perd !!!!
-> ????????? ? ? ? ?????????`;
+          ? `> 🎨🎨 ? SIGMA MDX-DEPLOY ? 🎨🎨
+> ❌ 👤 @${getBareNumber(participant)} 
+> ❌ ? Expulsé du groupe !
+> ❌ 🎨? Par : @${actorNum}
+> ❌ 👥 Membres restants : ${memberCount}
+> 🎨🎨🎨 ? ? ? 🎨🎨 ⚡`
+          : `> 🎨🎨? ? SIGMA MDX-DEPLOY ? 🎨🎨?
+> ❌ 👤 @${getBareNumber(participant)} 
+> ❌ ? A quitté le groupe
+> ❌ 👥 Membres restants : ${memberCount}
+> ❌ 
+> ❌ ?? C'est toi qui perd !!!!
+> 🎨🎨🎨 ? ? ? 🎨🎨? ⚡`;
 
         await sock.sendMessage(update.id, {
           image: { url: randomImg },

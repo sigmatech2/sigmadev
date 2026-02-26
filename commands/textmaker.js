@@ -1,6 +1,6 @@
 export const name = "textmaker";
-export const description = "Génère des images de texte stylisées";
-export const category = "Création";
+export const description = "Gï¿½nï¿½re des images de texte stylisï¿½es";
+export const category = "Crï¿½ation";
 
 export async function execute(sock, msg, args) {
   try {
@@ -9,15 +9,15 @@ export async function execute(sock, msg, args) {
     if (!args || args.length < 2) {
       await sock.sendMessage(from, { 
         text: "+--? *AIDE* ?-\n" +
-              "¦ ?? *Usage*: .textmaker <type> <texte>\n" +
-              "¦ ?? *Exemple*: .textmaker metallic SIGMA MDX DEPLOY\n" +
-              "¦ \n" +
-              "¦ ?? *Types disponibles*:\n" +
-              "¦ • metallic • ice • snow • impressive\n" +
-              "¦ • matrix • light • neon • devil\n" +
-              "¦ • purple • thunder • leaves • 1917\n" +
-              "¦ • arena • hacker • sand • blackpink\n" +
-              "¦ • glitch • fire\n" +
+              "ï¿½ ?? *Usage*: .textmaker <type> <texte>\n" +
+              "ï¿½ ?? *Exemple*: .textmaker metallic SIGMA MDX DEPLOY\n" +
+              "ï¿½ \n" +
+              "ï¿½ ?? *Types disponibles*:\n" +
+              "ï¿½ ï¿½ metallic ï¿½ ice ï¿½ snow ï¿½ impressive\n" +
+              "ï¿½ ï¿½ matrix ï¿½ light ï¿½ neon ï¿½ devil\n" +
+              "ï¿½ ï¿½ purple ï¿½ thunder ï¿½ leaves ï¿½ 1917\n" +
+              "ï¿½ ï¿½ arena ï¿½ hacker ï¿½ sand ï¿½ blackpink\n" +
+              "ï¿½ ï¿½ glitch ï¿½ fire\n" +
               "+-----------------"
       }, { quoted: msg });
       return;
@@ -28,7 +28,7 @@ export async function execute(sock, msg, args) {
 
     // Message d'attente
     const sentMsg = await sock.sendMessage(from, { 
-      text: "?? *SIGMA MDX DEPLOY* - Génération de l'image en cours..." 
+      text: "âš¡ *SIGMA MDX DEPLOY* - Gï¿½nï¿½ration de l'image en cours..." 
     }, { quoted: msg });
 
     let imageUrl;
@@ -92,22 +92,22 @@ export async function execute(sock, msg, args) {
       default:
         await sock.sendMessage(from, {
           text: "+--? *ERREUR* ?-\n" +
-                "¦ ?? *SIGMA MDX DEPLOY*: Type non reconnu\n" +
-                "¦ ?? Utilise .textmaker sans arguments\n" +
-                "¦ pour voir les types disponibles\n" +
+                "ï¿½ ?? *SIGMA MDX DEPLOY*: Type non reconnu\n" +
+                "ï¿½ ?? Utilise .textmaker sans arguments\n" +
+                "ï¿½ pour voir les types disponibles\n" +
                 "+-----------------"
         }, { quoted: sentMsg });
         return;
     }
 
-    // Envoi de l'image générée
+    // Envoi de l'image gï¿½nï¿½rï¿½e
     await sock.sendMessage(from, {
       image: { url: imageUrl.image },
       caption: `+--? *SIGMA MDX DEPLOY* ?-\n` +
-               `¦ ?? *Type*: ${type}\n` +
-               `¦ ?? *Texte*: ${text}\n` +
-               `¦ \n` +
-               `¦ ? Image générée avec succès\n` +
+               `ï¿½ ?? *Type*: ${type}\n` +
+               `ï¿½ ?? *Texte*: ${text}\n` +
+               `ï¿½ \n` +
+               `ï¿½ ? Image gï¿½nï¿½rï¿½e avec succï¿½s\n` +
                `+-----------------`
     }, { quoted: sentMsg });
 
@@ -115,8 +115,8 @@ export async function execute(sock, msg, args) {
     console.error("? Erreur textmaker :", err);
     await sock.sendMessage(msg.key.remoteJid, {
       text: "+--? *ERREUR* ?-\n" +
-            "¦ ?? *SIGMA MDX DEPLOY*: Impossible de générer l'image\n" +
-            "¦ ?? Vérifie la connexion ou réessaie plus tard\n" +
+            "ï¿½ ?? *SIGMA MDX DEPLOY*: Impossible de gï¿½nï¿½rer l'image\n" +
+            "ï¿½ ?? Vï¿½rifie la connexion ou rï¿½essaie plus tard\n" +
             "+-----------------"
     }, { quoted: msg });
   }

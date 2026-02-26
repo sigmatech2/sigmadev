@@ -30,7 +30,7 @@ cmd({
     // Send the video as an attachment
     await conn.sendMessage(from, {
       video: { url: sd }, // Attach the video
-      caption: `*❒ FB VIDEO DL❒*\n\n> 🔖 *Title*: ${title}\n> *Description*: ${desc}\n> *follow our channel*:https://whatsapp.com/channel/0029Vb5bhTQ7YScyKgFj1C2b`,
+      caption: `*❒ FB VIDEO DL❒*\n\n> 🔖 *Title*: ${title}\n> *Description*: ${desc}\n> *follow our channel*:https://whatsapp.com/channel/0029VbBIAP58KMqoJluW8r06`,
     });
   } catch (error) {
     console.error('Error downloading Facebook video:', error);

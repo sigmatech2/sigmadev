@@ -9,14 +9,14 @@ export async function execute(sock, msg, args) {
     try {
         // Message d'attente
         const sentMsg = await sock.sendMessage(from, {
-            text: '?? *SIGMA MDX DEPLOY* - Preparing 5 images...'
+            text: '‚ö° *SIGMA MDX DEPLOY* - Preparing 5 images...'
         }, { quoted: msg });
 
         // Tableau pour stocker les URLs des images
         const imageUrls = [];
         const apiUrl = 'https://api.waifu.pics/sfw/waifu'; // API fiable et gratuite
 
-        // RÈcupÈrer 5 URLs d'images
+        // RÔøΩcupÔøΩrer 5 URLs d'images
         for (let i = 0; i < 3; i++) {
             try {
                 const response = await fetch(apiUrl);
@@ -24,12 +24,12 @@ export async function execute(sock, msg, args) {
                 if (data && data.url) {
                     imageUrls.push(data.url);
                 } else {
-                    console.warn(`L'API n'a pas retournÈ d'URL pour l'image ${i+1}`);
+                    console.warn(`L'API n'a pas retournÔøΩ d'URL pour l'image ${i+1}`);
                 }
                 // Petite pause pour ne pas surcharger l'API
                 await new Promise(resolve => setTimeout(resolve, 100));
             } catch (fetchErr) {
-                console.error(`Erreur lors de la rÈcupÈration de l'image ${i+1}:`, fetchErr.message);
+                console.error(`Erreur lors de la rÔøΩcupÔøΩration de l'image ${i+1}:`, fetchErr.message);
             }
         }
 
@@ -39,7 +39,7 @@ export async function execute(sock, msg, args) {
 
         // Envoi d'un message de statut
         let statusMsg = await sock.sendMessage(from, {
-            text: `?? Status: 0/${imageUrls.length} images sent`
+            text: `‚ö° Status: 0/${imageUrls.length} images sent`
         }, { quoted: sentMsg });
 
         // Envoyer chaque image une par une
@@ -47,21 +47,21 @@ export async function execute(sock, msg, args) {
             try {
                 await sock.sendMessage(from, {
                     image: { url: imageUrls[i] },
-                    caption: `??? Image ${i+1}/${imageUrls.length} - ${botname}`
+                    caption: `?üñºÔ∏è Image ${i+1}/${imageUrls.length} - ${botname}`
                 });
-                // Mettre ‡ jour le statut
+                // Mettre ÔøΩ jour le statut
                 await sock.sendMessage(from, {
-                    text: `?? Status: ${i+1}/${imageUrls.length} images sent ?`
+                    text: `‚ö° Status: ${i+1}/${imageUrls.length} images sent ?`
                 }, { quoted: statusMsg });
-                // **DÈlai CRITIQUE** : Attendre 1.5 ‡ 2 secondes entre chaque envoi pour Èviter
-                // que WhatsApp ne considËre le bot comme un spammeur et ne le bloque.
+                // **DÔøΩlai CRITIQUE** : Attendre 1.5 ÔøΩ 2 secondes entre chaque envoi pour ÔøΩviter
+                // que WhatsApp ne considÔøΩre le bot comme un spammeur et ne le bloque.
                 if (i < imageUrls.length - 1) {
                     await new Promise(resolve => setTimeout(resolve, 1500));
                 }
             } catch (sendErr) {
                 console.error(`Failed to send image ${i+1}:`, sendErr);
                 await sock.sendMessage(from, {
-                    text: `?? Failed to send image ${i+1}. Skipping.`
+                    text: `‚ö° Failed to send image ${i+1}. Skipping.`
                 }, { quoted: statusMsg });
             }
         }

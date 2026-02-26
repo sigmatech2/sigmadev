@@ -7,6 +7,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import crypto from "crypto";
 import logger from "./utils/logger.js";
+import { readJsonSafe, writeJsonAtomic } from "./utils/atomicJson.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,16 +16,54 @@ const STORAGE_DIR = path.join(__dirname, "..", "storage");
 const BOTS_FILE = path.join(STORAGE_DIR, "bots.json");
 const TOKENS_FILE = path.join(STORAGE_DIR, "tokens.json");
 
+const STATUS_FLUSH_MS = Math.max(0, parseInt(process.env.STATUS_FLUSH_MS || "500"));
+
+let botsCache = null;
+let tokensCache = null;
+let flushBotsTimer = null;
+let flushBotsInFlight = null;
+
+const flushBotsNow = async () => {
+  if (!botsCache) return;
+  if (flushBotsTimer) {
+    clearTimeout(flushBotsTimer);
+    flushBotsTimer = null;
+  }
+  if (!flushBotsInFlight) {
+    flushBotsInFlight = (async () => {
+      try {
+        await writeJsonAtomic(BOTS_FILE, botsCache, { spaces: 2 });
+      } finally {
+        flushBotsInFlight = null;
+      }
+    })();
+  }
+  await flushBotsInFlight;
+};
+
+const scheduleFlushBots = () => {
+  if (!botsCache) return;
+  if (STATUS_FLUSH_MS === 0) {
+    flushBotsNow().catch(() => {});
+    return;
+  }
+  if (flushBotsTimer) return;
+  flushBotsTimer = setTimeout(() => {
+    flushBotsTimer = null;
+    flushBotsNow().catch(() => {});
+  }, STATUS_FLUSH_MS);
+};
+
 // Initialiser les fichiers de stockage
 async function initStorage() {
   await fs.ensureDir(STORAGE_DIR);
   
   if (!(await fs.pathExists(BOTS_FILE))) {
-    await fs.writeJSON(BOTS_FILE, {}, { spaces: 2 });
+    await writeJsonAtomic(BOTS_FILE, {}, { spaces: 2 });
   }
   
   if (!(await fs.pathExists(TOKENS_FILE))) {
-    await fs.writeJSON(TOKENS_FILE, {}, { spaces: 2 });
+    await writeJsonAtomic(TOKENS_FILE, {}, { spaces: 2 });
   }
 }
 
@@ -53,8 +92,10 @@ export function generateToken() {
  */
 export async function loadBots() {
   try {
-    const data = await fs.readJSON(BOTS_FILE);
-    return data || {};
+    if (!botsCache) {
+      botsCache = (await readJsonSafe(BOTS_FILE, {})) || {};
+    }
+    return botsCache;
   } catch (error) {
     logger.error(`Erreur lors du chargement des bots: ${error.message}`);
     return {};
@@ -67,8 +108,10 @@ export async function loadBots() {
  */
 export async function loadTokens() {
   try {
-    const data = await fs.readJSON(TOKENS_FILE);
-    return data || {};
+    if (!tokensCache) {
+      tokensCache = (await readJsonSafe(TOKENS_FILE, {})) || {};
+    }
+    return tokensCache;
   } catch (error) {
     logger.error(`Erreur lors du chargement des tokens: ${error.message}`);
     return {};
@@ -81,7 +124,8 @@ export async function loadTokens() {
  */
 export async function saveBots(bots) {
   try {
-    await fs.writeJSON(BOTS_FILE, bots, { spaces: 2 });
+    botsCache = bots || {};
+    await flushBotsNow();
   } catch (error) {
     logger.error(`Erreur lors de la sauvegarde des bots: ${error.message}`);
     throw error;
@@ -94,7 +138,8 @@ export async function saveBots(bots) {
  */
 export async function saveTokens(tokens) {
   try {
-    await fs.writeJSON(TOKENS_FILE, tokens, { spaces: 2 });
+    tokensCache = tokens || {};
+    await writeJsonAtomic(TOKENS_FILE, tokensCache, { spaces: 2 });
   } catch (error) {
     logger.error(`Erreur lors de la sauvegarde des tokens: ${error.message}`);
     throw error;
@@ -130,9 +175,10 @@ export async function createBot(uuid, phoneNumber) {
   
   bots[uuid] = botData;
   tokens[token] = uuid;
-  
-  await saveBots(bots);
+
+  // Flush immédiat: création de bot doit être durable tout de suite
   await saveTokens(tokens);
+  await saveBots(bots);
   
   logger.info(`Bot créé: ${uuid} (${phoneNumber})`);
   return token;
@@ -154,8 +200,9 @@ export async function updateBotStatus(uuid, status) {
   if (status === "connected") {
     bots[uuid].lastConnected = new Date().toISOString();
   }
-  
-  await saveBots(bots);
+
+  // Status = très fréquent; on debouce les écritures disque
+  scheduleFlushBots();
   logger.info(`Statut mis à jour: ${uuid} -> ${status}`);
 }
 
@@ -200,9 +247,10 @@ export async function deleteBot(uuid) {
   // Supprimer le bot et le token
   delete bots[uuid];
   delete tokens[token];
-  
-  await saveBots(bots);
+
+  // Flush immédiat: suppression doit être durable
   await saveTokens(tokens);
+  await saveBots(bots);
   
   logger.info(`Bot supprimé du registre: ${uuid}`);
 }

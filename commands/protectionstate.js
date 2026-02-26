@@ -5,10 +5,10 @@ export const name = "protectionstate";
 
 export async function execute(sock, msg, args, from) {
   try {
-    // Vérifie que c'est dans un groupe
+    // Vï¿½rifie que c'est dans un groupe
     if (!from.endsWith("@g.us")) {
       await sock.sendMessage(from, { 
-        text: "> SIGMA MDX DEPLOY : Cette commande est réservée aux groupes uniquement." 
+        text: "> SIGMA MDX DEPLOY : Cette commande est rï¿½servï¿½e aux groupes uniquement." 
       }, { quoted: msg });
       return;
     }
@@ -16,7 +16,7 @@ export async function execute(sock, msg, args, from) {
     const sender = msg.key.participant || from;
     const senderNum = sender.split("@")[0].replace(/[^0-9]/g, "");
 
-    // Récupération des owners et sudo
+    // Rï¿½cupï¿½ration des owners et sudo
     const owners = (global.owners || []).map(n => n.replace(/[^0-9]/g, ""));
     const sudoList = loadSudo().map(n => n.replace(/[^0-9]/g, ""));
 
@@ -27,38 +27,38 @@ export async function execute(sock, msg, args, from) {
     // Permission : admin, owner ou sudo requis
     if (!isOwner && !isSudo && !isAdmin) {
       await sock.sendMessage(from, { 
-        text: "> SIGMA MDX DEPLOY : Accès refusé.\nSeuls les admins, owners ou sudo peuvent voir l'état des protections." 
+        text: "> SIGMA MDX DEPLOY : Accï¿½s refusï¿½.\nSeuls les admins, owners ou sudo peuvent voir l'ï¿½tat des protections." 
       }, { quoted: msg });
       return;
     }
 
-    // Récupération des protections du groupe
+    // Rï¿½cupï¿½ration des protections du groupe
     const protections = getGroupProtections(from);
 
-    // Liste des protections à afficher (ajoute ou retire selon tes besoins)
+    // Liste des protections ï¿½ afficher (ajoute ou retire selon tes besoins)
     const protectionList = [
-      { key: "antiMessage",   label: "?? Anti-Message (texte)",        emoji: protections.antiMessage ? "?" : "?" },
-      { key: "antiLink",      label: "?? Anti-Link",                  emoji: protections.antiLink ? "?" : "?" },
-      { key: "antiBot",       label: "?? Anti-Bot",                   emoji: protections.antiBot ? "?" : "?" },
-      { key: "antiSticker",   label: "??? Anti-Sticker",              emoji: protections.antiSticker ? "?" : "?" },
-      { key: "antiVoice",     label: "?? Anti-Vocal",                 emoji: protections.antiVoice ? "?" : "?" },
-      { key: "antiVideo",     label: "?? Anti-Vidéo",                 emoji: protections.antiVideo ? "?" : "?" },
-      { key: "antiSpam",      label: "?? Anti-Spam",                  emoji: protections.antiSpam ? "?" : "?" },
-      { key: "autoReact",     label: "?? Auto-Réaction",              emoji: protections.autoReact ? "?" : "?" },
-      { key: "autoVV",        label: "??????? Auto-VV (Vue Unique)",     emoji: protections.autoVV ? "?" : "?" },
-      { key: "antipromote1",  label: "?? Anti-Promote",               emoji: protections.antipromote1 ? "?" : "?" },
-      { key: "welcome",       label: "?? Welcome Message",            emoji: protections.welcome ? "?" : "?" },
+      { key: "antiMessage",   label: "âš¡ Anti-Message (texte)",        emoji: protections.antiMessage ? "?" : "?" },
+      { key: "antiLink",      label: "âš¡ Anti-Link",                  emoji: protections.antiLink ? "?" : "?" },
+      { key: "antiBot",       label: "âš¡ Anti-Bot",                   emoji: protections.antiBot ? "?" : "?" },
+      { key: "antiSticker",   label: "âš¡ ? Anti-Sticker",              emoji: protections.antiSticker ? "?" : "?" },
+      { key: "antiVoice",     label: "âš¡ Anti-Vocal",                 emoji: protections.antiVoice ? "?" : "?" },
+      { key: "antiVideo",     label: "âš¡ Anti-Vidï¿½o",                 emoji: protections.antiVideo ? "?" : "?" },
+      { key: "antiSpam",      label: "âš¡ Anti-Spam",                  emoji: protections.antiSpam ? "?" : "?" },
+      { key: "autoReact",     label: "âš¡ Auto-Rï¿½action",              emoji: protections.autoReact ? "?" : "?" },
+      { key: "autoVV",        label: "âš¡ ðŸŽ¨?? Auto-VV (Vue Unique)",     emoji: protections.autoVV ? "?" : "?" },
+      { key: "antipromote1",  label: "âš¡ Anti-Promote",               emoji: protections.antipromote1 ? "?" : "?" },
+      { key: "welcome",       label: "ðŸ‘‹ Welcome Message",            emoji: protections.welcome ? "?" : "?" },
       { key: "goodbye",       label: "? Goodbye Message",             emoji: protections.goodbye ? "?" : "?" },
-      { key: "autoSigmaChat",  label: "?? Auto-Chat (Texte)",          emoji: protections.autoSigmaChat ? "?" : "?" },
-      { key: "sigmaVoice",         label: "??? Sigma Voice (IA Vocale Auto)",    emoji: protections.sigmaVoice ? "?" : "?" }
+      { key: "autoSigmaChat",  label: "âš¡ Auto-Chat (Texte)",          emoji: protections.autoSigmaChat ? "?" : "?" },
+      { key: "sigmaVoice",         label: "âš¡ ? Sigma Voice (IA Vocale Auto)",    emoji: protections.sigmaVoice ? "?" : "?" }
     ];
 
     // Construction du message
     const groupMetadata = await sock.groupMetadata(from);
     const groupName = groupMetadata.subject || "Groupe inconnu";
 
-    let statusText = `> *ÉTAT DES PROTECTIONS*\n`;
-    statusText += `> ?? Groupe : *${groupName}*\n\n`;
+    let statusText = `> *ï¿½TAT DES PROTECTIONS*\n`;
+    statusText += `> ðŸ‘¥ Groupe : *${groupName}*\n\n`;
 
     protectionList.forEach(prot => {
       statusText += `\( {prot.emoji} \){prot.label}\n`;
@@ -71,12 +71,12 @@ export async function execute(sock, msg, args, from) {
   } catch (err) {
     console.error("Erreur commande protectionstate :", err);
     await sock.sendMessage(from, { 
-      text: "> SIGMA MDX DEPLOY : ?? Une erreur est survenue lors de la récupération des protections." 
+      text: "> SIGMA MDX DEPLOY : ?? Une erreur est survenue lors de la rï¿½cupï¿½ration des protections." 
     }, { quoted: msg });
   }
 }
 
-// Fonction pour vérifier si l'utilisateur est admin
+// Fonction pour vï¿½rifier si l'utilisateur est admin
 async function isGroupAdmin(sock, groupJid, userJid) {
   try {
     const metadata = await sock.groupMetadata(groupJid);

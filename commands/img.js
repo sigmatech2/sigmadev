@@ -6,41 +6,41 @@ export async function execute(sock, msg, args, prefix = ".") {
   const from = msg.key.remoteJid;
 
   try {
-    // ?? Vérifier si un mot-clé est fourni
+    // ?? Vï¿½rifier si un mot-clï¿½ est fourni
     if (!args[0]) {
       await sock.sendMessage(from, {
-        text: `${prefix}Utilisation : .img <mot-clé> [nombre]\n\nExemples :\n• .img naruto\n• .img voiture 5`
+        text: `${prefix}Utilisation : .img <mot-clï¿½> [nombre]\n\nExemples :\nï¿½ .img naruto\nï¿½ .img voiture 5`
       }, { quoted: msg });
       return;
     }
 
-    // ?? Extraire le mot-clé et le nombre d’images
+    // ?? Extraire le mot-clï¿½ et le nombre dï¿½images
     const lastArg = args[args.length - 1];
-    const count = !isNaN(lastArg) ? Math.min(parseInt(lastArg), 10) : 5; // max 10, par défaut 5
+    const count = !isNaN(lastArg) ? Math.min(parseInt(lastArg), 10) : 5; // max 10, par dï¿½faut 5
     const query = !isNaN(lastArg) ? args.slice(0, -1).join(" ") : args.join(" ");
 
     await sock.sendMessage(from, {
-      text: `> SIGMA MDX DEPLOY ${prefix}Recherche de *${count}* image(s) pour : *${query}*...\n> ? Veuillez patienter...`
+      text: `> SIGMA MDX DEPLOY ${prefix}Recherche de *${count}* image(s) pour : *${query}*...\n> âŒ Veuillez patienter...`
     }, { quoted: msg });
 
-    // ?? Requête vers Bing Images
+    // ?? Requï¿½te vers Bing Images
     const bingUrl = `https://www.bing.com/images/search?q=${encodeURIComponent(query)}&form=HDRSC2`;
     const res = await fetch(bingUrl);
     const html = await res.text();
 
-    // ?? Extraire les URLs d’images valides
+    // ?? Extraire les URLs dï¿½images valides
     const imageUrls = [...html.matchAll(/murl&quot;:&quot;(.*?)&quot;/g)]
       .map(m => m[1])
       .filter(u => u.startsWith("http"));
 
     if (imageUrls.length === 0) {
       await sock.sendMessage(from, {
-        text: `${prefix}Aucune image trouvée pour : *${query}*.`
+        text: `${prefix}Aucune image trouvï¿½e pour : *${query}*.`
       }, { quoted: msg });
       return;
     }
 
-    // ??? Envoi des images
+    // ?ðŸ“¤ Envoi des images
     const imagesToSend = imageUrls.slice(0, count);
     let sent = 0;
 
@@ -54,26 +54,26 @@ export async function execute(sock, msg, args, prefix = ".") {
 
         await sock.sendMessage(from, {
           image: buffer,
-          caption: `> SIGMA MDX DEPLOY: ??? *${query}* (${sent + 1}/${count})`
+          caption: `> SIGMA MDX DEPLOY: ðŸŽ¨ *${query}* (${sent + 1}/${count})`
         }, { quoted: msg });
 
         sent++;
-        await new Promise(r => setTimeout(r, 1000)); // délai 1s entre envois
+        await new Promise(r => setTimeout(r, 1000)); // dï¿½lai 1s entre envois
       } catch (e) {
         console.error("Erreur image :", e.message);
       }
     }
 
-    // ? Résumé final
+    // ? Rï¿½sumï¿½ final
     if (sent === 0) {
       await sock.sendMessage(from, {
-        text: `> SIGMA MDX DEPLOY: ${prefix}Aucune image valide trouvée.`
+        text: `> SIGMA MDX DEPLOY: ${prefix}Aucune image valide trouvï¿½e.`
       }, { quoted: msg });
     } else {
       await sock.sendMessage(from, {
-        text: `> SIGMA MDX DEPLOY: ${prefix}${sent}/${count} image(s) envoyée(s) pour *${query}*.`
+        text: `> SIGMA MDX DEPLOY: ${prefix}${sent}/${count} image(s) envoyï¿½e(s) pour *${query}*.`
       }, { quoted: msg });
-      console.log(`? ${sent}/${count} images envoyées pour "${query}"`);
+      console.log(`? ${sent}/${count} images envoyï¿½es pour "${query}"`);
     }
 
   } catch (err) {

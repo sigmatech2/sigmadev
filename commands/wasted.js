@@ -7,20 +7,20 @@ export async function execute(sock, msg, args) {
     const from = msg.key.remoteJid;
     const isGroup = from.endsWith("@g.us");
 
-    // Identifier l'utilisateur ciblé
+    // Identifier l'utilisateur ciblï¿½
     let userToWaste = null;
 
     // Mention
     const mentioned = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid;
     if (mentioned?.length > 0) userToWaste = mentioned[0];
 
-    // Réponse
+    // Rï¿½ponse
     const participant = msg.message?.extendedTextMessage?.contextInfo?.participant;
     if (!userToWaste && participant) userToWaste = participant;
 
     if (!userToWaste) {
       await sock.sendMessage(from, { 
-        text: "> SIGMA MDX DEPLOY:?? Veuillez mentionner quelqu’un ou répondre à son message pour utiliser la commande Wasted !" 
+        text: "> SIGMA MDX DEPLOY:?? Veuillez mentionner quelquï¿½un ou rï¿½pondre ï¿½ son message pour utiliser la commande Wasted !" 
       }, { quoted: msg });
       return;
     }
@@ -30,34 +30,34 @@ export async function execute(sock, msg, args) {
     try {
       profilePic = await sock.profilePictureUrl(userToWaste, "image");
     } catch {
-      profilePic = "https://i.imgur.com/2wzGhpF.jpeg"; // image par défaut
+      profilePic = "https://i.imgur.com/2wzGhpF.jpeg"; // image par dï¿½faut
     }
 
-    // Générer l'image Wasted
+    // Gï¿½nï¿½rer l'image Wasted
     const apiUrl = `https://some-random-api.com/canvas/overlay/wasted?avatar=${encodeURIComponent(profilePic)}`;
     const response = await axios.get(apiUrl, { responseType: "arraybuffer" });
 
     // Envoyer l'image Wasted
     await sock.sendMessage(from, {
       image: Buffer.from(response.data),
-      caption: `?? *Wasted* : ${userToWaste.split("@")[0]} ??\n\nRepose en paix…`
+      caption: `âš¡ *Wasted* : ${userToWaste.split("@")[0]} ??\n\nRepose en paixï¿½`
     }, { quoted: msg });
 
-    // Supprimer la personne si c’est un groupe
+    // Supprimer la personne si cï¿½est un groupe
     if (isGroup) {
       try {
         await sock.groupParticipantsUpdate(from, [userToWaste], "remove");
-        await sock.sendMessage(from, { text: `?? ${userToWaste.split("@")[0]} a été expulsé du groupe !` });
+        await sock.sendMessage(from, { text: `âš¡ ${userToWaste.split("@")[0]} a ï¿½tï¿½ expulsï¿½ du groupe !` });
       } catch (kickError) {
         console.error("? Impossible de kicker l'utilisateur :", kickError);
-        await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY:?? Impossible d'expulser l'utilisateur. Vérifiez que j'ai les droits admin !" });
+        await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY:?? Impossible d'expulser l'utilisateur. Vï¿½rifiez que j'ai les droits admin !" });
       }
     }
 
   } catch (err) {
     console.error("? Erreur Wasted :", err);
     await sock.sendMessage(msg.key.remoteJid, {
-      text: "> SIGMA MDX DEPLOY:? Impossible de créer l'image Wasted. Réessayez plus tard."
+      text: "> SIGMA MDX DEPLOY:? Impossible de crï¿½er l'image Wasted. Rï¿½essayez plus tard."
     }, { quoted: msg });
   }
 }

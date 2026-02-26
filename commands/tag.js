@@ -4,11 +4,11 @@ export async function execute(sock, msg, args) {
 
   const from = msg.key.remoteJid;
 
-  // V�rifie si c'est un groupe
+  // V�rifie si c'est un groupe
 
   if (!from.endsWith("@g.us")) {
 
-    return await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY :? Commande r�serv�e aux groupes seulement." }, { quoted: msg });
+    return await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY :? Commande r�serv�e aux groupes seulement." }, { quoted: msg });
 
   }
 
@@ -20,7 +20,7 @@ export async function execute(sock, msg, args) {
 
     let message;
 
-    // ?? Si on r�pond � un message
+    // ?? Si on r�pond � un message
 
     const quotedMsg = msg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
 
@@ -36,7 +36,7 @@ export async function execute(sock, msg, args) {
 
         quotedMsg.videoMessage?.caption ||
 
-        "> ??'?? ??????????....??????????";
+        "> ⚡'⚡ 🎨🎨🎨?....🎨🎨?? ⚡";
 
     }
 
@@ -52,7 +52,7 @@ export async function execute(sock, msg, args) {
 
     else {
 
-      message = "> ??'?? ??????????....??????????";
+      message = "> ⚡'⚡ 🎨🎨🎨?....🎨🎨?? ⚡";
 
     }
 
@@ -76,7 +76,7 @@ export async function execute(sock, msg, args) {
 
     console.error("? Erreur commande tag :", e);
 
-    await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY :?? Erreur lors de l'envoi du tag." }, { quoted: msg });
+    await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY :❌ Erreur lors de l'envoi du tag." }, { quoted: msg });
 
   }
 

@@ -6,7 +6,7 @@ export const category = 'NSFW';
 export async function execute(sock, msg, args) {
     const from = msg.key.remoteJid;
     
-    // Vérification groupe
+    // Vï¿½rification groupe
     if (!from.endsWith('@g.us')) {
         return await sock.sendMessage(from, {
             text: '? *SIGMA MDX DEPLOY*: This command only works in groups'
@@ -16,7 +16,7 @@ export async function execute(sock, msg, args) {
     try {
         // Message d'attente
         const sentMsg = await sock.sendMessage(from, {
-            text: '?? *SIGMA MDX DEPLOY* - Fetching hentai neko...'
+            text: 'âš¡ *SIGMA MDX DEPLOY* - Fetching hentai neko...'
         }, { quoted: msg });
 
         // Fetch de l'API
@@ -27,10 +27,10 @@ export async function execute(sock, msg, args) {
             throw new Error('No image URL received from API');
         }
 
-        // Créer le message avec bouton
+        // Crï¿½er le message avec bouton
         const buttonMessage = {
             image: { url: response.data.url },
-            caption: '?? *Hentai Neko* - SIGMA MDX DEPLOY',
+            caption: 'âš¡ *Hentai Neko* - SIGMA MDX DEPLOY',
             footer: 'Click "Next" for another image',
             buttons: [
                 {

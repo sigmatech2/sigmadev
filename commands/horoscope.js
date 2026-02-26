@@ -16,9 +16,9 @@ export async function execute(sock, msg, args) {
     const data = await response.json();
     
     const signs = {
-      "aries": "? B�lier",
+      "aries": "? B�lier",
       "taurus": "? Taureau",
-      "gemini": "? G�meaux",
+      "gemini": "? G�meaux",
       "cancer": "? Cancer",
       "leo": "? Lion",
       "virgo": "? Vierge",
@@ -31,13 +31,13 @@ export async function execute(sock, msg, args) {
     };
     
     const reply = `> ?? SIGMA MDX DEPLOY : ${signs[sign] || sign}
-??????????????????
+🎨🎨🎨🎨🎨🎨
 ?? Date: ${data.current_date}
 ?? Couleur: ${data.color}
-?? Compatibilit�: ${data.compatibility}
+?? Compatibilit�: ${data.compatibility}
 ?? Humeur: ${data.mood}
 ?? Chance: ${data.lucky_number}
-?? Heure: ${data.lucky_time}
+🕐 Heure: ${data.lucky_time}
 ?? Prediction: ${data.description}`;
     
     await sock.sendMessage(from, { text: reply }, { quoted: msg });

@@ -16,13 +16,13 @@ export async function execute(sock, msg, args) {
     if (data.status === "OK") {
       const localTime = new Date(data.timestamp * 1000).toLocaleString('fr-FR');
       const reply = `> ?? SIGMA MDX DEPLOY : Heure ${data.cityName}
-??????????????????
-?? Heure locale: ${localTime}
+🎨🎨🎨🎨🎨🎨
+🕐 Heure locale: ${localTime}
 ? Fuseau: ${data.zoneName}
-?? D�calage UTC: ${data.gmtOffset/3600}h`;
+?? D�calage UTC: ${data.gmtOffset/3600}h`;
       await sock.sendMessage(from, { text: reply }, { quoted: msg });
     } else {
-      await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY : Ville non trouv�e." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> SIGMA MDX DEPLOY : Ville non trouv�e." }, { quoted: msg });
     }
     
   } catch (err) {

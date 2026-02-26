@@ -20,18 +20,18 @@ export async function execute(sock, msg, args) {
     const data = await response.json();
     
     if (!data.data || data.data.length === 0) {
-      await sock.sendMessage(from, { text: "> ? SIGMA MDX DEPLOY : manga non trouv�." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> ❌ SIGMA MDX DEPLOY : manga non trouv�." }, { quoted: msg });
       return;
     }
     
     const anime = data.data[0];
     
     const reply = `> ?? SIGMA MDX DEPLOY : ${anime.title}
-??????????????????
+🎨🎨🎨🎨🎨🎨
 ?? Type: ${anime.type}
 ?? Sortie: ${anime.year || "N/A"}
 ? Score: ${anime.score || "N/A"}
-?? �pisodes: ${anime.episodes || "En cours"}
+?? �pisodes: ${anime.episodes || "En cours"}
 ?? Synopsis: ${anime.synopsis?.substring(0, 150) || "N/A"}...
 ?? ${anime.url}`;
     

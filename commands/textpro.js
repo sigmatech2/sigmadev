@@ -77,27 +77,27 @@ const textproEffects = {
 export async function execute(sock, msg, args) {
   const from = msg.key.remoteJid;
   
-  // Récupérer la commande utilisée
+  // Rï¿½cupï¿½rer la commande utilisï¿½e
   const commandUsed = msg.body.split(' ')[0].slice(1).toLowerCase();
   
   // Si aucun argument n'est fourni, afficher l'aide
   if (!args || args.length === 0) {
-    let helpText = '?? *SIGMA MDX DEPLOY TextPro Effects*\n\n';
+    let helpText = 'âš¡ *SIGMA MDX DEPLOY TextPro Effects*\n\n';
     helpText += 'Usage: .<effect> <text>\n';
     helpText += 'Example: .candy Hello\n\n';
     helpText += 'Available effects:\n';
     
-    // Afficher les effets par groupe de 5 pour une meilleure lisibilité
+    // Afficher les effets par groupe de 5 pour une meilleure lisibilitï¿½
     const effectsList = Object.keys(textproEffects);
     for (let i = 0; i < effectsList.length; i += 5) {
       const chunk = effectsList.slice(i, i + 5);
-      helpText += `• ${chunk.join(', ')}\n`;
+      helpText += `ï¿½ ${chunk.join(', ')}\n`;
     }
     
     return await sock.sendMessage(from, { text: helpText }, { quoted: msg });
   }
 
-  // Vérifier si la commande est dans la liste des effets
+  // Vï¿½rifier si la commande est dans la liste des effets
   if (!textproEffects[commandUsed]) {
     return await sock.sendMessage(from, { 
       text: `? *SIGMA MDX DEPLOY*: Unknown effect "${commandUsed}"\nUse .textpro to see all available effects.`
@@ -110,11 +110,11 @@ export async function execute(sock, msg, args) {
   try {
     // Message d'attente
     const sentMsg = await sock.sendMessage(from, { 
-      text: `?? *SIGMA MDX DEPLOY* - Creating ${commandUsed} effect...`
+      text: `âš¡ *SIGMA MDX DEPLOY* - Creating ${commandUsed} effect...`
     }, { quoted: msg });
 
-    // Utiliser mumaker pour générer l'effet
-    // Note: Assurez-vous que mumaker est installé (npm install mumaker)
+    // Utiliser mumaker pour gï¿½nï¿½rer l'effet
+    // Note: Assurez-vous que mumaker est installï¿½ (npm install mumaker)
     const mumaker = require('mumaker');
     const result = await mumaker.textpro(effectUrl, text);
     
@@ -122,7 +122,7 @@ export async function execute(sock, msg, args) {
       throw new Error('No image received from TextPro API');
     }
 
-    // Envoyer l'image générée
+    // Envoyer l'image gï¿½nï¿½rï¿½e
     await sock.sendMessage(from, {
       image: { url: result.image },
       caption: `? *SIGMA MDX DEPLOY* - ${commandUsed.toUpperCase()} Effect\nText: ${text}`

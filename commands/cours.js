@@ -13,19 +13,19 @@ export async function execute(sock, msg, args) {
     const data = await response.json();
     
     if (!data.elements || data.elements.length === 0) {
-      await sock.sendMessage(from, { text: "> ? SIGMA MDX DEPLOY : Aucun cours trouv�." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> ❌ SIGMA MDX DEPLOY : Aucun cours trouv�." }, { quoted: msg });
       return;
     }
     
-    let reply = `> ?? SIGMA MDX DEPLOY : Cours ${sujet}\n??????????????????\n\n`;
+    let reply = `> ?? SIGMA MDX DEPLOY : Cours ${sujet}\n🎨🎨🎨🎨🎨🎨\n\n`;
     
     data.elements.slice(0, 3).forEach((cours, i) => {
-      reply += `?? ${i+1}. ${cours.name}\n`;
-      reply += `?? Universit�: ${cours.partnerNames?.[0] || "Divers"}\n`;
+      reply += `⚡ ${i+1}. ${cours.name}\n`;
+      reply += `⚡ Universit�: ${cours.partnerNames?.[0] || "Divers"}\n`;
       reply += `? Note: ${cours.averageRating || "N/A"}/5\n`;
-      reply += `?? Niveau: ${cours.difficultyLevel || "D�butant"}\n`;
-      reply += `?? https://www.coursera.org/learn/${cours.slug}\n`;
-      reply += `??????????????????\n`;
+      reply += `⚡ Niveau: ${cours.difficultyLevel || "D�butant"}\n`;
+      reply += `⚡ https://www.coursera.org/learn/${cours.slug}\n`;
+      reply += `⚡ 🎨🎨🎨🎨🎨?\n`;
     });
     
     await sock.sendMessage(from, { text: reply }, { quoted: msg });

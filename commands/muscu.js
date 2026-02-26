@@ -19,17 +19,17 @@ export async function execute(sock, msg, args) {
     const data = await response.json();
     
     if (!data || data.length === 0) {
-      await sock.sendMessage(from, { text: "> ? SIGMA MDX DEPLOY : Exercice non trouv�." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> ❌ SIGMA MDX DEPLOY : Exercice non trouv�." }, { quoted: msg });
       return;
     }
     
     const exercise = data[0];
     
-    const reply = `> ??? SIGMA MDX DEPLOY : ${exercise.name}
-??????????????????
+    const reply = `> 🎨 SIGMA MDX DEPLOY : ${exercise.name}
+🎨🎨🎨🎨🎨🎨
 ?? Cible: ${exercise.target}
 ?? Muscle: ${exercise.bodyPart}
-?? �quipement: ${exercise.equipment}
+?? �quipement: ${exercise.equipment}
 ?? Instructions: ${exercise.instructions?.split('.')[0] || "N/A"}...
 ?? Gif: ${exercise.gifUrl}`;
     

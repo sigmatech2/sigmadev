@@ -14,7 +14,7 @@ export const aliases = ["akc", "autosigma", "autoai"];
 export async function execute(sock, msg, args, from) {
   try {
     if (!from.endsWith("@g.us")) {
-      await sock.sendMessage(from, { text: "? Cette commande est réservée aux groupes." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "? Cette commande est rï¿½servï¿½e aux groupes." }, { quoted: msg });
       return;
     }
 
@@ -28,15 +28,15 @@ export async function execute(sock, msg, args, from) {
     const isAdmin = await isGroupAdmin(sock, from, sender);
 
     if (!isOwner && !isSudo && !isAdmin) {
-      await sock.sendMessage(from, { text: "? Accès refusé. Admin, owner ou sudo requis." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "? Accï¿½s refusï¿½. Admin, owner ou sudo requis." }, { quoted: msg });
       return;
     }
 
     const arg = args[0]?.toLowerCase();
-    if (!arg || !["on", "off", "état", "status"].includes(arg)) {
-      const current = getGroupProtections(from).autoSigmaChat ? "?? Activé" : "?? Désactivé";
+    if (!arg || !["on", "off", "ï¿½tat", "status"].includes(arg)) {
+      const current = getGroupProtections(from).autoSigmaChat ? "âœ… Activï¿½" : "âš¡ Dï¿½sactivï¿½";
       await sock.sendMessage(from, { 
-        text: `> SIGMA MDX DEPLOY: Auto-Sigma-Chat\n\n?? État : ${current}\n\nUtilisation : \`!sigmachat on\` ou \`!sigmachat off\`\n?? Alias: !akc, !autosigma, !autoai`
+        text: `> SIGMA MDX DEPLOY: Auto-Sigma-Chat\n\n?? ï¿½tat : ${current}\n\nUtilisation : \`!sigmachat on\` ou \`!sigmachat off\`\n?? Alias: !akc, !autosigma, !autoai`
       }, { quoted: msg });
       return;
     }
@@ -46,14 +46,14 @@ export async function execute(sock, msg, args, from) {
       setGroupProtection(from, "autoSigmaChat", newState);
 
       await sock.sendMessage(from, { 
-        text: `> SIGMA MDX DEPLOY: Auto-Sigma-Chat ${newState ? "?? activé" : "?? désactivé"} dans ce groupe.\n\n${newState ? "Le bot répondra automatiquement à tous les messages." : "Le bot ne répondra plus automatiquement."}`
+        text: `> SIGMA MDX DEPLOY: Auto-Sigma-Chat ${newState ? "âœ… activï¿½" : "âš¡ dï¿½sactivï¿½"} dans ce groupe.\n\n${newState ? "Le bot rï¿½pondra automatiquement ï¿½ tous les messages." : "Le bot ne rï¿½pondra plus automatiquement."}`
       }, { quoted: msg });
-    } else if (arg === "état" || arg === "status") {
-      const currentStatus = getGroupProtections(from).autoSigmaChat ? "?? Activé" : "?? Désactivé";
-      const configInfo = `• Cooldown : 5 secondes\n• Longueur min : 3 caractères\n• Ignore les commandes\n• API : Gemini`;
+    } else if (arg === "ï¿½tat" || arg === "status") {
+      const currentStatus = getGroupProtections(from).autoSigmaChat ? "âœ… Activï¿½" : "âš¡ Dï¿½sactivï¿½";
+      const configInfo = `ï¿½ Cooldown : 5 secondes\nï¿½ Longueur min : 3 caractï¿½res\nï¿½ Ignore les commandes\nï¿½ API : Gemini`;
       
       await sock.sendMessage(from, {
-        text: `> SIGMA MDX DEPLOY - Auto-Sigma-Chat\n\n?? État : ${currentStatus}\n\n?? Configuration :\n${configInfo}\n\n?? Usage : !sigmachat on/off`
+        text: `> SIGMA MDX DEPLOY - Auto-Sigma-Chat\n\n?? ï¿½tat : ${currentStatus}\n\n?? Configuration :\n${configInfo}\n\n?? Usage : !sigmachat on/off`
       }, { quoted: msg });
     }
 

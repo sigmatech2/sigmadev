@@ -17,7 +17,7 @@ export async function execute(sock, msg, args) {
     
     if (!from.endsWith("@g.us")) {
       await sock.sendMessage(from, { 
-        text: "? Cette commande est réservée aux groupes." 
+        text: "? Cette commande est rï¿½servï¿½e aux groupes." 
       }, { quoted: msg });
       return;
     }
@@ -33,7 +33,7 @@ export async function execute(sock, msg, args) {
 
     if (!isOwner && !isSudo && !isAdmin) {
       await sock.sendMessage(from, { 
-        text: "? Accès refusé. Admin, owner ou sudo requis." 
+        text: "? Accï¿½s refusï¿½. Admin, owner ou sudo requis." 
       }, { quoted: msg });
       return;
     }
@@ -42,22 +42,22 @@ export async function execute(sock, msg, args) {
     
     if (!arg || !["on", "off", "config", "status", "help"].includes(arg)) {
       const groupProtections = getGroupProtections(from);
-      const current = groupProtections?.autoVV2 ? "?? Activé" : "?? Désactivé";
+      const current = groupProtections?.autoVV2 ? "âœ… Activï¿½" : "âš¡ Dï¿½sactivï¿½";
       
       await sock.sendMessage(from, { 
         text: `> SIGMA MDX DEPLOY: Auto-VV 2.0
 
-?? État : ${current}
+?? ï¿½tat : ${current}
 
 ?? Utilisation :
-• .autovv2 on - Active la récupération améliorée des vues uniques
-• .autovv2 off - Désactive la récupération
-• .autovv2 config - Affiche la configuration
-• .autovv2 status - Affiche l'état détaillé
+ï¿½ .autovv2 on - Active la rï¿½cupï¿½ration amï¿½liorï¿½e des vues uniques
+ï¿½ .autovv2 off - Dï¿½sactive la rï¿½cupï¿½ration
+ï¿½ .autovv2 config - Affiche la configuration
+ï¿½ .autovv2 status - Affiche l'ï¿½tat dï¿½taillï¿½
 
 ?? Alias : .avv2, .autoviewonce2, .vv2
 
-?? Version 2.0 : Supporte images, vidéos, audios, stickers, documents`
+?? Version 2.0 : Supporte images, vidï¿½os, audios, stickers, documents`
       }, { quoted: msg });
       return;
     }
@@ -70,58 +70,58 @@ export async function execute(sock, msg, args) {
       const ignoreAdmins = config.ignoreAdmins ? "Oui" : "Non";
       
       await sock.sendMessage(from, { 
-        text: `> SIGMA MDX DEPLOY: Auto-VV 2.0 ?? ACTIVÉ
+        text: `> SIGMA MDX DEPLOY: Auto-VV 2.0 âœ… ACTIVï¿½
 
-? SIGMA MDX récupérera automatiquement les messages en vue unique avec la version 2.0.
+? SIGMA MDX rï¿½cupï¿½rera automatiquement les messages en vue unique avec la version 2.0.
 
-?? NOUVEAUTÉS :
-• Support étendu : Images, Vidéos, Audios, Stickers, Documents
-• Mentions de l'expéditeur
-• Réactions automatiques
-• Meilleure gestion d'erreurs
+?? NOUVEAUTï¿½S :
+ï¿½ Support ï¿½tendu : Images, Vidï¿½os, Audios, Stickers, Documents
+ï¿½ Mentions de l'expï¿½diteur
+ï¿½ Rï¿½actions automatiques
+ï¿½ Meilleure gestion d'erreurs
 
 ?? Configuration actuelle :
-• Types supportés : ${supportedTypes}
-• Ignore les admins : ${ignoreAdmins}
-• Taille max : ${(config.maxFileSize / (1024*1024)).toFixed(0)} MB
+ï¿½ Types supportï¿½s : ${supportedTypes}
+ï¿½ Ignore les admins : ${ignoreAdmins}
+ï¿½ Taille max : ${(config.maxFileSize / (1024*1024)).toFixed(0)} MB
 
-?? Utilise .autovv2 off pour désactiver`
+?? Utilise .autovv2 off pour dï¿½sactiver`
       }, { quoted: msg });
       
     } else if (arg === "off") {
       setGroupProtection(from, "autoVV2", false);
       
       await sock.sendMessage(from, { 
-        text: `> SIGMA MDX DEPLOY: Auto-VV 2.0 ?? DÉSACTIVÉ
+        text: `> SIGMA MDX DEPLOY: Auto-VV 2.0 ?? Dï¿½SACTIVï¿½
 
-? SIGMA MDX ne récupérera plus les messages en vue unique (version 2.0).
+? SIGMA MDX ne rï¿½cupï¿½rera plus les messages en vue unique (version 2.0).
 
-?? Les messages en vue unique resteront privés comme prévu par l'expéditeur.`
+?? Les messages en vue unique resteront privï¿½s comme prï¿½vu par l'expï¿½diteur.`
       }, { quoted: msg });
       
     } else if (arg === "config" || arg === "status") {
       const groupProtections = getGroupProtections(from);
-      const current = groupProtections?.autoVV2 ? "?? Activé" : "?? Désactivé";
+      const current = groupProtections?.autoVV2 ? "âœ… Activï¿½" : "âš¡ Dï¿½sactivï¿½";
       const config = global.config?.autoVV2 || {};
       
-      const configInfo = `• État : ${current}
-• Types supportés : ${config.supportedTypes?.join(", ") || "tous"}
-• Ignore les admins : ${config.ignoreAdmins ? "Oui" : "Non"}
-• Taille max : ${(config.maxFileSize / (1024*1024)).toFixed(0)} MB
-• Envoi réaction : ${config.sendReaction ? "Oui" : "Non"}
-• Mode privé (DM) : ${global.autoVVIB?.enabled !== false ? "?? Activé" : "?? Désactivé"}`;
+      const configInfo = `ï¿½ ï¿½tat : ${current}
+ï¿½ Types supportï¿½s : ${config.supportedTypes?.join(", ") || "tous"}
+ï¿½ Ignore les admins : ${config.ignoreAdmins ? "Oui" : "Non"}
+ï¿½ Taille max : ${(config.maxFileSize / (1024*1024)).toFixed(0)} MB
+ï¿½ Envoi rï¿½action : ${config.sendReaction ? "Oui" : "Non"}
+ï¿½ Mode privï¿½ (DM) : ${global.autoVVIB?.enabled !== false ? "âœ… Activï¿½" : "âš¡ Dï¿½sactivï¿½"}`;
 
       await sock.sendMessage(from, {
         text: `> SIGMA MDX DEPLOY - Auto-VV 2.0
 
-?? ÉTAT ET CONFIGURATION
+?? ï¿½TAT ET CONFIGURATION
 
 ${configInfo}
 
-?? Commandes :
-• .autovv2 on - Active dans ce groupe
-• .autovv2 off - Désactive dans ce groupe
-• .autovv2 config - Cette info
+âš™ï¸ Commandes :
+ï¿½ .autovv2 on - Active dans ce groupe
+ï¿½ .autovv2 off - Dï¿½sactive dans ce groupe
+ï¿½ .autovv2 config - Cette info
 
 ?? Alias : .avv2, .autoviewonce2, .vv2`
       }, { quoted: msg });
@@ -131,21 +131,21 @@ ${configInfo}
         text: `> SIGMA MDX DEPLOY - Aide Auto-VV 2.0
 
 ?? QU'EST-CE QUE C'EST ?
-Auto-VV 2.0 est une version améliorée qui récupère automatiquement les messages envoyés en "vue unique" et les rend visibles à tous.
+Auto-VV 2.0 est une version amï¿½liorï¿½e qui rï¿½cupï¿½re automatiquement les messages envoyï¿½s en "vue unique" et les rend visibles ï¿½ tous.
 
-??? FONCTIONNALITÉS :
-• Récupère les images, vidéos, audios, stickers et documents
-• Mentionne l'expéditeur original
-• Ajoute une réaction au message
-• Gestion d'erreurs améliorée
+ðŸŽ¨ FONCTIONNALITï¿½S :
+ï¿½ Rï¿½cupï¿½re les images, vidï¿½os, audios, stickers et documents
+ï¿½ Mentionne l'expï¿½diteur original
+ï¿½ Ajoute une rï¿½action au message
+ï¿½ Gestion d'erreurs amï¿½liorï¿½e
 
 ?? CONFIGURATION :
-• Par défaut : Ignore les admins du groupe
-• Taille max : 100MB par fichier
-• Fonctionne aussi en messages privés (DM)
+ï¿½ Par dï¿½faut : Ignore les admins du groupe
+ï¿½ Taille max : 100MB par fichier
+ï¿½ Fonctionne aussi en messages privï¿½s (DM)
 
 ?? REMARQUE :
-Cette fonction respecte la vie privée et peut être désactivée à tout moment.`
+Cette fonction respecte la vie privï¿½e et peut ï¿½tre dï¿½sactivï¿½e ï¿½ tout moment.`
       }, { quoted: msg });
     }
 

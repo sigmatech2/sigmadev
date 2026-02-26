@@ -11,14 +11,14 @@ export async function execute(sock, m, args) {
     if (!data || !data.text) {
       return await sock.sendMessage(
         jid,
-        { text: "> SIGMA MDX DEPLOY ? Impossible de récupérer un fait." },
+        { text: "> SIGMA MDX DEPLOY ? Impossible de rï¿½cupï¿½rer un fait." },
         { quoted: m }
       );
     }
 
     await sock.sendMessage(
       jid,
-      { text: `?? SIGMA MDX DEPLOY Fact:\n\n${data.text}` },
+      { text: `âš¡ SIGMA MDX DEPLOY Fact:\n\n${data.text}` },
       { quoted: m }
     );
   } catch (err) {

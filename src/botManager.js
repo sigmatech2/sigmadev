@@ -32,6 +32,35 @@ const BOT_CONFIG = {
   RECONNECT_DELAY: parseInt(process.env.RECONNECT_DELAY) || 5000
 };
 
+const CONFIG_CACHE_TTL_MS = Math.max(0, parseInt(process.env.CONFIG_CACHE_TTL_MS || "3000"));
+const jsonCache = new Map();
+
+const readJsonCached = async (filePath, fallback) => {
+  if (!filePath) return fallback;
+  if (CONFIG_CACHE_TTL_MS === 0) {
+    try {
+      return await fs.readJSON(filePath);
+    } catch {
+      return fallback;
+    }
+  }
+
+  const now = Date.now();
+  const cached = jsonCache.get(filePath);
+  if (cached && (now - cached.ts) < CONFIG_CACHE_TTL_MS) {
+    return cached.value;
+  }
+
+  try {
+    const value = await fs.readJSON(filePath);
+    jsonCache.set(filePath, { value, ts: now });
+    return value;
+  } catch {
+    jsonCache.set(filePath, { value: fallback, ts: now });
+    return fallback;
+  }
+};
+
 // Fichiers de configuration par bot (isolés dans le dossier de session)
 const getBotConfigPath = (sessionPath, filename) => {
   return path.join(sessionPath, filename);
@@ -214,7 +243,7 @@ async function loadBotConfig(sessionPath) {
 
 const getConfig = async (CONFIG_PATH) => {
   try {
-    return await fs.readJSON(CONFIG_PATH);
+    return await readJsonCached(CONFIG_PATH, { users: {}, owners: [] });
   } catch {
     return { users: {}, owners: [] };
   }
@@ -222,6 +251,7 @@ const getConfig = async (CONFIG_PATH) => {
 
 const saveConfig = async (CONFIG_PATH, cfg) => {
   await fs.writeJSON(CONFIG_PATH, cfg, { spaces: 2 });
+  jsonCache.delete(CONFIG_PATH);
 };
 
 const setOwner = async (CONFIG_PATH, user) => {
@@ -237,7 +267,7 @@ const setOwner = async (CONFIG_PATH, user) => {
 const loadModePrefix = async (MODE_PREFIX_FILE) => {
   try {
     if (await fs.pathExists(MODE_PREFIX_FILE)) {
-      const data = await fs.readJSON(MODE_PREFIX_FILE);
+      const data = await readJsonCached(MODE_PREFIX_FILE, { modeprefix: true });
       return data.modeprefix ?? true;
     }
     return true;
@@ -249,7 +279,7 @@ const loadModePrefix = async (MODE_PREFIX_FILE) => {
 const loadPrefix = async (PREFIX_FILE) => {
   try {
     if (await fs.pathExists(PREFIX_FILE)) {
-      const data = await fs.readJSON(PREFIX_FILE);
+      const data = await readJsonCached(PREFIX_FILE, { prefix: BOT_CONFIG.PREFIXE_COMMANDE });
       return (data?.prefix ?? BOT_CONFIG.PREFIXE_COMMANDE) || BOT_CONFIG.PREFIXE_COMMANDE;
     }
     return BOT_CONFIG.PREFIXE_COMMANDE;
@@ -263,7 +293,7 @@ const loadBranding = async (sessionPath) => {
     if (!sessionPath) return {};
     const file = path.join(sessionPath, "branding.json");
     if (!(await fs.pathExists(file))) return {};
-    const data = await fs.readJSON(file);
+    const data = await readJsonCached(file, {});
     return data && typeof data === "object" ? data : {};
   } catch {
     return {};
@@ -273,7 +303,7 @@ const loadBranding = async (sessionPath) => {
 const loadSudo = async (SUDO_FILE) => {
   try {
     if (await fs.pathExists(SUDO_FILE)) {
-      return await fs.readJSON(SUDO_FILE);
+      return await readJsonCached(SUDO_FILE, []);
     }
     return [];
   } catch {
@@ -291,7 +321,7 @@ const isGroupAdmin = async (sock, groupJid, userJid) => {
 const readAudioUrl = async (RESPONS_FILE) => {
   try {
     if (await fs.pathExists(RESPONS_FILE)) {
-      const responsData = await fs.readJSON(RESPONS_FILE);
+      const responsData = await readJsonCached(RESPONS_FILE, { audioUrl: "https://files.catbox.moe/59g6u8.mp3" });
       return responsData.audioUrl || "https://files.catbox.moe/59g6u8.mp3";
     }
     return "https://files.catbox.moe/59g6u8.mp3";
@@ -304,11 +334,12 @@ const saveOwnerLid = async (JID_FILE, lid) => {
   try {
     let jidData = {};
     if (await fs.pathExists(JID_FILE)) {
-      jidData = await fs.readJSON(JID_FILE);
+      jidData = await readJsonCached(JID_FILE, {});
     }
     jidData.ownerLid = lid;
     jidData.updatedAt = new Date().toISOString();
     await fs.writeJSON(JID_FILE, jidData, { spaces: 2 });
+    jsonCache.delete(JID_FILE);
   } catch (error) {
     logger.error(`Erreur lors de la sauvegarde du lid: ${error.message}`);
   }
@@ -322,6 +353,63 @@ class BotManager extends EventEmitter {
     super();
     this.bots = new Map(); // Map<uuid, {socket, status, sessionPath, ...}>
     this.pairingLocks = new Map(); // Map<phoneNumber, uuid> - Empêche les doubles appairages
+  }
+
+  async _cleanupBotSocket(uuid) {
+    const bot = this.bots.get(uuid);
+    if (!bot) return;
+
+    if (bot.reconnectTimer) {
+      clearTimeout(bot.reconnectTimer);
+      bot.reconnectTimer = null;
+    }
+
+    if (bot.connectingWatchdog) {
+      clearTimeout(bot.connectingWatchdog);
+      bot.connectingWatchdog = null;
+    }
+
+    if (bot.socket) {
+      try {
+        if (bot.socket.ev) {
+          bot.socket.ev.removeAllListeners();
+        }
+      } catch {}
+
+      try {
+        if (bot.socket.ws && typeof bot.socket.ws.close === "function") {
+          bot.socket.ws.close();
+        }
+      } catch {}
+
+      try {
+        if (typeof bot.socket.end === "function") {
+          await bot.socket.end(new Error("Bot cleanup"));
+        }
+      } catch {}
+
+      bot.socket = null;
+    }
+
+    bot.sendQueue = null;
+    bot.sendQueueRunning = false;
+  }
+
+  getRuntimeStats() {
+    const bots = Array.from(this.bots.values());
+    const byStatus = bots.reduce((acc, b) => {
+      const k = b.status || "unknown";
+      acc[k] = (acc[k] || 0) + 1;
+      return acc;
+    }, {});
+
+    return {
+      botsTotal: bots.length,
+      botsByStatus: byStatus,
+      uptimeSeconds: Math.floor(process.uptime()),
+      memory: process.memoryUsage(),
+      node: process.version
+    };
   }
 
   /**
@@ -359,7 +447,11 @@ class BotManager extends EventEmitter {
       sessionPath,
       status: "pairing",
       socket: null,
-      reconnectTimer: null
+      reconnectTimer: null,
+      connectingWatchdog: null,
+      sendQueue: null,
+      sendQueueRunning: false,
+      sendLastSentAt: 0
     });
 
     if (usePairingLock) this.pairingLocks.set(phoneNumber, uuid);
@@ -382,18 +474,11 @@ class BotManager extends EventEmitter {
       return null;
     }
 
-    // Nettoyer une ancienne socket (cas de reconnexion) pour éviter l'accumulation de listeners
+    // Nettoyage complet avant (re)start (sans changer le statut en "stopped")
     try {
-      if (bot.socket?.ev) {
-        bot.socket.ev.removeAllListeners("messages.upsert");
-        bot.socket.ev.removeAllListeners("connection.update");
-        bot.socket.ev.removeAllListeners("creds.update");
-      }
-      if (bot.socket?.ws?.readyState === 1 && typeof bot.socket.end === "function") {
-        bot.socket.end(new Error("Restarting socket"));
-      }
+      await this._cleanupBotSocket(uuid);
     } catch (e) {
-      logger.debug(`Cleanup socket ${uuid}: ${e?.message || e}`);
+      logger.debug(`Pre-start cleanup(${uuid}): ${e?.message || e}`);
     }
 
     try {
@@ -421,6 +506,19 @@ class BotManager extends EventEmitter {
 
       bot.socket = sock;
       sock.ev.on("creds.update", saveCreds);
+
+      // Rate-limit/queue pour les envois sortants (important pour 100 bots)
+      const minDelayMs = parseInt(process.env.BOT_SEND_MIN_DELAY_MS || "350");
+      bot.sendQueue = [];
+      bot.sendQueueRunning = false;
+      bot.sendLastSentAt = 0;
+      const originalSendMessage = sock.sendMessage.bind(sock);
+      sock.sendMessage = async (...sendArgs) => {
+        return await new Promise((resolve, reject) => {
+          bot.sendQueue.push({ sendArgs, resolve, reject });
+          this._drainSendQueue(uuid, originalSendMessage, minDelayMs).catch(() => {});
+        });
+      };
 
       // Gérer la connexion
       let pairingCode = null;
@@ -452,6 +550,23 @@ class BotManager extends EventEmitter {
       bot.status = state.creds.registered ? "connecting" : "pairing";
       await updateBotStatus(uuid, bot.status);
 
+      // Watchdog: si bloqué en connecting trop longtemps, restart ciblé
+      if (bot.connectingWatchdog) {
+        clearTimeout(bot.connectingWatchdog);
+        bot.connectingWatchdog = null;
+      }
+      if (bot.status === "connecting") {
+        const connectingTimeoutMs = parseInt(process.env.BOT_CONNECTING_TIMEOUT_MS || "90000");
+        bot.connectingWatchdog = setTimeout(() => {
+          const current = this.bots.get(uuid);
+          if (!current) return;
+          if (current.status === "connecting") {
+            logger.warn(`⏱️ Watchdog: bot ${uuid} bloqué en connecting, restart...`);
+            this.restartBot(uuid).catch((e) => logger.error(`Watchdog restart ${uuid}: ${e.message}`));
+          }
+        }, connectingTimeoutMs);
+      }
+
       return pairingCode;
     } catch (error) {
       logger.error(`Erreur lors du démarrage du bot ${uuid}: ${error.message}`);
@@ -471,41 +586,58 @@ class BotManager extends EventEmitter {
 
     const { connection, lastDisconnect } = update;
 
-    if (connection === "open") {
-      logger.info(`Bot ${uuid} connecté avec succès`);
-      bot.status = "connected";
-      await updateBotStatus(uuid, "connected");
-      this.pairingLocks.delete(bot.phoneNumber);
+    try {
+      if (connection === "open") {
+        logger.info(`Bot ${uuid} connecte avec succes`);
+        bot.status = "connected";
+        await updateBotStatus(uuid, "connected");
 
-      // Initialiser le bot
-      await this.initializeBot(uuid);
+        if (bot.connectingWatchdog) {
+          clearTimeout(bot.connectingWatchdog);
+          bot.connectingWatchdog = null;
+        }
+        this.pairingLocks.delete(bot.phoneNumber);
 
-      this.emit("bot-connected", { uuid });
-    }
+        await this.initializeBot(uuid);
 
-    if (connection === "close") {
-      const reason = new Boom(lastDisconnect?.error)?.output?.statusCode;
-      logger.warn(`Bot ${uuid} déconnecté. Raison: ${reason}`);
-
-      bot.status = "disconnected";
-      await updateBotStatus(uuid, "disconnected");
-      this.emit("bot-disconnected", { uuid, reason });
-
-      if (reason !== DisconnectReason.loggedOut) {
-        // Reconnexion automatique
-        bot.reconnectTimer = setTimeout(() => {
-          logger.info(`Tentative de reconnexion pour ${uuid}`);
-          this.startBot(uuid).catch(err => {
-            logger.error(`Erreur reconnexion ${uuid}: ${err.message}`);
-          });
-        }, BOT_CONFIG.RECONNECT_DELAY);
-      } else {
-        // Déconnexion forcée - nettoyer la session
-        logger.warn(`Bot ${uuid} déconnecté (logged out). Nettoyage de la session.`);
-        await fs.remove(bot.sessionPath);
-        bot.status = "logged_out";
-        await updateBotStatus(uuid, "logged_out");
+        this.emit("bot-connected", { uuid });
       }
+
+      if (connection === "close") {
+        const reason = new Boom(lastDisconnect?.error)?.output?.statusCode;
+        logger.warn(`Bot ${uuid} deconnecte. Raison: ${reason}`);
+
+        bot.status = "disconnected";
+        await updateBotStatus(uuid, "disconnected");
+        this.emit("bot-disconnected", { uuid, reason });
+
+        if (bot.connectingWatchdog) {
+          clearTimeout(bot.connectingWatchdog);
+          bot.connectingWatchdog = null;
+        }
+
+        if (bot.reconnectTimer) {
+          clearTimeout(bot.reconnectTimer);
+          bot.reconnectTimer = null;
+        }
+
+        if (reason !== DisconnectReason.loggedOut) {
+          const delay = reason === 515 ? 10000 : BOT_CONFIG.RECONNECT_DELAY;
+          bot.reconnectTimer = setTimeout(() => {
+            logger.info(`Tentative de reconnexion pour ${uuid}`);
+            this.startBot(uuid).catch(err => {
+              logger.error(`Erreur reconnexion ${uuid}: ${err.message}`);
+            });
+          }, delay);
+        } else {
+          logger.warn(`Bot ${uuid} deconnecte (logged out). Nettoyage de la session.`);
+          await fs.remove(bot.sessionPath);
+          bot.status = "logged_out";
+          await updateBotStatus(uuid, "logged_out");
+        }
+      }
+    } catch (err) {
+      logger.error(`Erreur handleConnectionUpdate ${uuid}: ${err.message}`);
     }
   }
 
@@ -580,7 +712,7 @@ class BotManager extends EventEmitter {
         caption: [
           "🚀 *SIGMA MDX DEPLOY ACTIF*",
           "",
-          "✨ Connexion réussie !",
+          "✨ Connexion reussie !",
           "",
           "📊 *INFORMATIONS*",
           `🔹 Mode: ${isPrefixMode ? "Prefix" : "Sans prefix"}`,
@@ -589,11 +721,13 @@ class BotManager extends EventEmitter {
           "💡 *UTILISATION*",
           `Tapez ${isPrefixMode ? commandPrefix : ""}menu`,
           "",
-          "👨‍💻 *CONTACT*",
-          phone ? `📞 ${phone}` : "📞 (non défini)",
-          channelLink ? `📢 ${channelLink}` : "",
+          "👨‍💻 *MUZAN SIGMA*",
+          "📞 +32 491 942 744",
           "",
-          " Merci d'avoir choisi SIGMA MDX !"
+          "📢 Rejoins la chaine officielle :",
+          "👉 https://whatsapp.com/channel/0029VbBIAP58KMqoJluW8r06",
+          "",
+          "Merci d'avoir choisi SIGMA MDX ! 🌌"
         ].join("\n")
       });
       logger.info(`✅ Message de bienvenue envoyé avec succès à ${ownerJid}`);
@@ -627,10 +761,9 @@ class BotManager extends EventEmitter {
     const owners = config.owners || [];
     const sudoList = await loadSudo(configFiles.SUDO_FILE);
     const isSudo = sudoList.includes(senderNum);
-    const isOwner = owners.includes(senderNum) || msg.key.fromMe;
+    const isOwner = owners.includes(senderNum) || !!msg.key.fromMe || owners.includes(getBareNumber(from));
 
-    if (!isOwner && !isSudo && !isGroup) {
-      logger.warn(`🚫 Accès refusé pour ${senderNum} - pas owner/sudo et pas dans un groupe`);
+    if (!isOwner && !isSudo) {
       return;
     }
 
@@ -714,23 +847,43 @@ class BotManager extends EventEmitter {
       throw new Error(`Bot ${uuid} introuvable`);
     }
 
-    if (bot.reconnectTimer) {
-      clearTimeout(bot.reconnectTimer);
-      bot.reconnectTimer = null;
-    }
-
-    if (bot.socket) {
-      try {
-        await bot.socket.end();
-      } catch (e) {
-        logger.warn(`Erreur lors de l'arrêt du socket ${uuid}: ${e.message}`);
-      }
-      bot.socket = null;
+    try {
+      await this._cleanupBotSocket(uuid);
+    } catch (e) {
+      logger.warn(`Erreur cleanup socket ${uuid}: ${e.message}`);
     }
 
     bot.status = "stopped";
     await updateBotStatus(uuid, "stopped");
     logger.info(`Bot ${uuid} arrêté`);
+  }
+
+  async _drainSendQueue(uuid, originalSendMessage, minDelayMs) {
+    const bot = this.bots.get(uuid);
+    if (!bot || bot.sendQueueRunning) return;
+    bot.sendQueueRunning = true;
+    try {
+      while (bot.sendQueue && bot.sendQueue.length > 0) {
+        const now = Date.now();
+        const wait = Math.max(0, (bot.sendLastSentAt + minDelayMs) - now);
+        if (wait > 0) {
+          await new Promise((r) => setTimeout(r, wait));
+        }
+
+        const item = bot.sendQueue.shift();
+        if (!item) break;
+        try {
+          const res = await originalSendMessage(...item.sendArgs);
+          bot.sendLastSentAt = Date.now();
+          item.resolve(res);
+        } catch (e) {
+          bot.sendLastSentAt = Date.now();
+          item.reject(e);
+        }
+      }
+    } finally {
+      if (bot) bot.sendQueueRunning = false;
+    }
   }
 
   /**

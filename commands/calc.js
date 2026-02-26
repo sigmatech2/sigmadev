@@ -14,21 +14,21 @@ export async function execute(sock, msg, args) {
     
     // Message de traitement
     const processingMsg = await sock.sendMessage(from, { 
-      text: "> ? SIGMA MDX DEPLOY: Calcul en cours..." 
+      text: "> âŒ SIGMA MDX DEPLOY: Calcul en cours..." 
     }, { quoted: msg });
 
-    // Nettoyer et évaluer l'expression mathématique
+    // Nettoyer et ï¿½valuer l'expression mathï¿½matique
     const result = safeEvaluate(expression);
     
     if (result.error) {
       await sock.sendMessage(from, { 
-        text: `> ? SIGMA MDX DEPLOY: Erreur de calcul\nExpression: ${expression}\nErreur: ${result.message}` 
+        text: `> âŒ SIGMA MDX DEPLOY: Erreur de calcul\nExpression: ${expression}\nErreur: ${result.message}` 
       }, { quoted: processingMsg });
       return;
     }
 
-    // Réponse stylisée
-    const reply = `> ?? SIGMA MDX DEPLOY: Calculatrice\n??????????????????\n?? Expression: ${expression}\n? Résultat: ${result.value}\n??????????????????\n?? Format: ${result.format}`;
+    // Rï¿½ponse stylisï¿½e
+    const reply = `> ?? SIGMA MDX DEPLOY: Calculatrice\nðŸŽ¨ðŸŽ¨ðŸŽ¨ðŸŽ¨ðŸŽ¨ðŸŽ¨\n?? Expression: ${expression}\n? Rï¿½sultat: ${result.value}\nðŸŽ¨ðŸŽ¨ðŸŽ¨ðŸŽ¨ðŸŽ¨ðŸŽ¨\n?? Format: ${result.format}`;
     
     await sock.sendMessage(from, { text: reply }, { quoted: processingMsg });
 
@@ -40,10 +40,10 @@ export async function execute(sock, msg, args) {
   }
 };
 
-// Fonction d'évaluation sécurisée
+// Fonction d'ï¿½valuation sï¿½curisï¿½e
 function safeEvaluate(expression) {
   try {
-    // Nettoyer l'expression (sécurité)
+    // Nettoyer l'expression (sï¿½curitï¿½)
     let cleanExpr = expression
       .replace(/[^0-9+\-*/().,%pv^!&|<>=\s]/g, '')
       .replace(/p/g, 'Math.PI')
@@ -55,7 +55,7 @@ function safeEvaluate(expression) {
       .replace(/ln/g, 'Math.log')
       .replace(/\^/g, '**');
     
-    // Vérifier les expressions dangereuses
+    // Vï¿½rifier les expressions dangereuses
     const dangerousPatterns = [
       /process\./i,
       /require\(/i,
@@ -70,43 +70,43 @@ function safeEvaluate(expression) {
     
     for (const pattern of dangerousPatterns) {
       if (pattern.test(cleanExpr)) {
-        return { error: true, message: "Expression non autorisée" };
+        return { error: true, message: "Expression non autorisï¿½e" };
       }
     }
     
-    // Évaluer l'expression
+    // ï¿½valuer l'expression
     let value = eval(cleanExpr);
     
-    // Formater le résultat
-    let format = "Nombre décimal";
+    // Formater le rï¿½sultat
+    let format = "Nombre dï¿½cimal";
     
-    // Vérifier si c'est un entier
+    // Vï¿½rifier si c'est un entier
     if (Number.isInteger(value)) {
       format = "Entier";
     }
     
-    // Vérifier si c'est un nombre scientifique
+    // Vï¿½rifier si c'est un nombre scientifique
     if (Math.abs(value) >= 1e6 || (Math.abs(value) <= 1e-6 && value !== 0)) {
       value = value.toExponential(4);
       format = "Notation scientifique";
     } else {
-      // Arrondir à 6 décimales max
+      // Arrondir ï¿½ 6 dï¿½cimales max
       value = Math.round(value * 1e6) / 1e6;
     }
     
-    // Formater avec séparateurs de milliers
+    // Formater avec sï¿½parateurs de milliers
     if (!isNaN(value) && Math.abs(value) >= 1000 && format !== "Notation scientifique") {
       value = value.toLocaleString('fr-FR');
-      format = "Nombre formaté";
+      format = "Nombre formatï¿½";
     }
     
-    // Conversions supplémentaires
+    // Conversions supplï¿½mentaires
     let conversions = "";
     if (!isNaN(value) && value > 0) {
       const binary = Math.round(value).toString(2);
       const hex = Math.round(value).toString(16).toUpperCase();
       if (binary.length <= 16) {
-        conversions = `\n?? Binaire: ${binary}\n?? Hexadécimal: ${hex}`;
+        conversions = `\n?? Binaire: ${binary}\n?? Hexadï¿½cimal: ${hex}`;
       }
     }
     
@@ -119,7 +119,7 @@ function safeEvaluate(expression) {
   } catch (err) {
     return { 
       error: true, 
-      message: "Expression mathématique invalide" 
+      message: "Expression mathï¿½matique invalide" 
     };
   }
 }

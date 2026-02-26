@@ -15,21 +15,21 @@ export async function execute(sock, msg, args) {
     const data = await response.json();
     
     if (!data.specs) {
-      await sock.sendMessage(from, { text: "> ? SIGMA MDX DEPLOY : Voiture non trouv�e." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> ❌ SIGMA MDX DEPLOY : Voiture non trouv�e." }, { quoted: msg });
       return;
     }
     
     const spec = data.specs[0];
     
     const reply = `> ?? SIGMA MDX DEPLOY : ${spec.make} ${spec.model}
-??????????????????
-?? Ann�e: ${spec.year}
+🎨🎨🎨🎨🎨🎨
+?? Ann�e: ${spec.year}
 ?? Moteur: ${spec.engine}
 ? Carburant: ${spec.fuel_type}
 ?? Puissance: ${spec.horsepower} hp
 ? Transmission: ${spec.transmission}
 ?? 0-100 km/h: ${spec.zero_to_sixty_mph || "N/A"} sec
-?? Prix estim�: $${spec.price || "N/A"}`;
+?? Prix estim�: $${spec.price || "N/A"}`;
     
     await sock.sendMessage(from, { text: reply }, { quoted: msg });
     

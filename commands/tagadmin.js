@@ -10,7 +10,7 @@ export async function execute(sock, msg, args) {
 
     if (admins.length === 0) {
 
-      return await sock.sendMessage(msg.key.remoteJid, { text: "?? Aucun admin trouvé dans ce groupe." });
+      return await sock.sendMessage(msg.key.remoteJid, { text: "âš¡ Aucun admin trouvï¿½ dans ce groupe." });
 
     }
 

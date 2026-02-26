@@ -6,7 +6,7 @@ export async function execute(sock, msg, args) {
 
   try {
 
-    // Déterminer la cible : mention, réponse ou numéro fourni
+    // Dï¿½terminer la cible : mention, rï¿½ponse ou numï¿½ro fourni
 
     let targetJid;
 
@@ -28,25 +28,25 @@ export async function execute(sock, msg, args) {
 
     }
 
-    // Récupérer les infos du contact
+    // Rï¿½cupï¿½rer les infos du contact
 
     const contact = await sock.onWhatsApp(targetJid);
 
     const profileUrl = await sock.profilePictureUrl(targetJid, "image").catch(() => null);
 
-    // Numéro enregistré sur WhatsApp
+    // Numï¿½ro enregistrï¿½ sur WhatsApp
 
     const userNumber = contact[0]?.jid?.split("@")[0] || targetJid.split("@")[0];
 
-    // Numéro complet pour mention
+    // Numï¿½ro complet pour mention
 
     const number = targetJid.split("@")[0];
 
     // Texte SIGMA MDX MDX V2
 
     let whoisText = `> SIGMA MDX DEPLOY :
-> ?? Numéro enregistré : +${userNumber}
-> ?? Numéro JID : +${number}
+> ?? Numï¿½ro enregistrï¿½ : +${userNumber}
+> ?? Numï¿½ro JID : +${number}
 
 > by SIGMA MDX
 `;
@@ -55,7 +55,7 @@ export async function execute(sock, msg, args) {
 
     if (!profileUrl) {
 
-      whoisText += "\n???? Aucune photo de profil détectée.";
+      whoisText += "\nðŸŽ¨? Aucune photo de profil dï¿½tectï¿½e.";
 
       await sock.sendMessage(from, { text: `\n${whoisText}` }, { quoted: msg });
 
@@ -63,7 +63,7 @@ export async function execute(sock, msg, args) {
 
     }
 
-    // Sinon, envoyer la photo + légende
+    // Sinon, envoyer la photo + lï¿½gende
 
     await sock.sendMessage(from, {
 

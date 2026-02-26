@@ -12,29 +12,29 @@ export async function execute(sock, msg, args) {
       return;
     }
 
-    const apiKey = "4902c0f2550f58298ad4146a92b65e10"; // Remplace par ta clé OpenWeather
+    const apiKey = "4902c0f2550f58298ad4146a92b65e10"; // Remplace par ta clï¿½ OpenWeather
     const response = await axios.get(
       `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric&lang=fr`
     );
 
     const weather = response.data;
     const weatherText = `> +--------METEO--------+
-> ?? *Météo à ${weather.name}* ??
+> ?? *Mï¿½tï¿½o ï¿½ ${weather.name}* ??
 > -------------------
-> ??? *Conditions* : ${weather.weather[0].description}
-> ??? *Température* : ${weather.main.temp}°C ??
-> ??? *Ressenti* : ${weather.main.feels_like}°C ??
-> ?? *Humidité* : ${weather.main.humidity}% ??
-> ??? *Vent* : ${weather.wind.speed} m/s ??
+> ðŸŽ¨ *Conditions* : ${weather.weather[0].description}
+> ðŸŽ¨ *Tempï¿½rature* : ${weather.main.temp}ï¿½C ??
+> ðŸŽ¨ *Ressenti* : ${weather.main.feels_like}ï¿½C ??
+> ?? *Humiditï¿½* : ${weather.main.humidity}% ??
+> ðŸŽ¨ *Vent* : ${weather.wind.speed} m/s ??
 > ?? *Pression* : ${weather.main.pressure} hPa ??
 > -------------------
-> ? Dernière mise à jour : ${new Date(weather.dt * 1000).toLocaleTimeString("fr-FR")}
+> âŒ Derniï¿½re mise ï¿½ jour : ${new Date(weather.dt * 1000).toLocaleTimeString("fr-FR")}
 > +-----------------+`;
 
     await sock.sendMessage(from, { text: weatherText }, { quoted: msg });
 
   } catch (error) {
-    console.error("? Erreur météo :", error);
-    await sock.sendMessage(msg.key.remoteJid, { text: "> SIGMA MDX DEPLOY:?? Désolé, je n’ai pas pu récupérer la météo pour cette ville." }, { quoted: msg });
+    console.error("? Erreur mï¿½tï¿½o :", error);
+    await sock.sendMessage(msg.key.remoteJid, { text: "> SIGMA MDX DEPLOY:?? Dï¿½solï¿½, je nï¿½ai pas pu rï¿½cupï¿½rer la mï¿½tï¿½o pour cette ville." }, { quoted: msg });
   }
 }

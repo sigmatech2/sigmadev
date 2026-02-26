@@ -14,14 +14,14 @@ export async function execute(sock, msg, args) {
     const targetLang = args[0];
     const text = args.slice(1).join(" ");
     
-    // API MyMemory (gratuit, sans cl�)
+    // API MyMemory (gratuit, sans cl�)
     const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|${targetLang}`;
     
     const response = await fetch(url);
     const data = await response.json();
     
     const reply = `> ?? SIGMA MDX DEPLOY : Traduction
-??????????????????
+🎨🎨🎨🎨🎨🎨
 ?? Original (EN): ${text}
 ? Traduit (${targetLang.toUpperCase()}): ${data.responseData.translatedText}
 ?? Match: ${data.responseData.match}%`;

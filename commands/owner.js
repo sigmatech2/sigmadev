@@ -4,47 +4,56 @@ export async function execute(sock, msg, args) {
   try {
     const from = msg.key.remoteJid;
 
-const text = `> +--------------------+
-       ? SIGMA MDX DEPLOY ?
-> +--------------------+
+const text = `╔═══════════════════════════════╗
+║     *SIGMA MDX DEPLOY*        ║
+╚═══════════════════════════════╝
 
-> DEV BY SIGMA MDX
+┌──────────────────────────────┐
+│  *DEVELOPPEUR*               │
+│                              │
+│  MUZAN SIGMA                 │
+│  Createur & Developpeur      │
+└──────────────────────────────┘
 
-> +---- CONTACT ----+
-> ? SIGMA MDX     : +237 673 941 535
-> ? OMA      : +237 692 422 754
-> ? Telegram : https://t.me/DevSIGMA MDX
-> +-----------------+
+┌──────────────────────────────┐
+│  *CONTACT*                   │
+│                              │
+│  Tel : +32 491 942 744       │
+└──────────────────────────────┘
 
-> +- CANAUX OFFICIELS-+
-> ? WhatsApp : https://chat.whatsapp.com/0029VbBezz33LdQaHgOdm22n
-> ? Telegram : https://t.me/SIGMA MDDEPLOYX
-> +----------------+
+┌──────────────────────────────┐
+│  *CANAL OFFICIEL*            │
+│                              │
+│  https://whatsapp.com/channel/0029VbBIAP58KMqoJluW8r06
+└──────────────────────────────┘
 
-> +- REJOINS LA CONFR�RIE --+
-> ? Suivez toutes les mises � jour et nouveaut�s
-> ? Acc�s aux bots, scripts et projets exclusifs
-> +----------------------+`;
+┌──────────────────────────────┐
+│  *COMMUNAUTE*                │
+│                              │
+│  Suivez les mises a jour     │
+│  Acces aux bots exclusifs    │
+│  Scripts et projets premium  │
+└──────────────────────────────┘
 
-    // Envoi de l'image en ent�te
+_Powered by SIGMA MDX_`;
+
     await sock.sendMessage(from, {
-      image: { url: "https://files.catbox.moe/86pqoz.jpg" },
+      image: { url: "https://files.catbox.moe/gif51b.jpg" },
       caption: text,
       gifPlayback: true
     }, { quoted: msg });
 
-    // Envoi de l�audio
     await sock.sendMessage(from, {
       audio: { url: "https://files.catbox.moe/59g6u8.mp3" },
       mimetype: "audio/mpeg"
     }, { quoted: msg });
 
   } catch (err) {
-    console.error("? Erreur commande owner :", err);
+    console.error("Erreur commande owner :", err);
     await sock.sendMessage(
       msg.key.remoteJid,
-      { text: "> SIGMA MDX DEPLOY:?? Impossible d�afficher les informations du propri�taire." },
+      { text: "> SIGMA MDX DEPLOY: Impossible d'afficher les informations du proprietaire." },
       { quoted: msg }
     );
   }
-};
+}

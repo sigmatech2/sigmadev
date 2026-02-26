@@ -21,18 +21,18 @@ export async function execute(sock, msg, args) {
     const data = await response.json();
     
     if (!data.results || data.results.length === 0) {
-      await sock.sendMessage(from, { text: "> ? SIGMA MDX DEPLOY : Jeu non trouv�." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> ❌ SIGMA MDX DEPLOY : Jeu non trouv�." }, { quoted: msg });
       return;
     }
     
     const game = data.results[0];
     
     const reply = `> ?? SIGMA MDX DEPLOY : ${game.name}
-??????????????????
+🎨🎨🎨🎨🎨🎨
 ?? Sortie: ${game.released || "N/A"}
 ? Note: ${game.rating}/5
 ?? Plateformes: ${game.platforms?.map(p => p.platform.name).slice(0, 3).join(", ") || "N/A"}
-??? Genres: ${game.genres?.map(g => g.name).slice(0, 3).join(", ") || "N/A"}
+🎨 Genres: ${game.genres?.map(g => g.name).slice(0, 3).join(", ") || "N/A"}
 ?? ${game.website || "Pas de site"}`;
     
     await sock.sendMessage(from, { text: reply }, { quoted: msg });

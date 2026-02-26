@@ -6,7 +6,7 @@ export async function execute(sock, msg, args) {
   try {
     if (!args.length) {
       return await sock.sendMessage(from, {
-        text: "> ? SIGMA MDX DEPLOY ?\n\n> Usage: !youtube <URL YouTube>\n> Ex: !youtube https://youtu.be/dQw4w9WgXcQ"
+        text: "> âŒ SIGMA MDX DEPLOY ?\n\n> Usage: !youtube <URL YouTube>\n> Ex: !youtube https://youtu.be/dQw4w9WgXcQ"
       }, { quoted: msg });
     }
 
@@ -20,21 +20,21 @@ export async function execute(sock, msg, args) {
 
     if (!data || !data.status || !data.data) {
       return await sock.sendMessage(from, {
-        text: "> ?? SIGMA MDX DEPLOY : Échec de la récupération de la vidéo YouTube.",
+        text: "> ?? SIGMA MDX DEPLOY : ï¿½chec de la rï¿½cupï¿½ration de la vidï¿½o YouTube.",
       }, { quoted: msg });
     }
 
     const { title, duration, channel, views, url } = data.data;
 
-    const caption = `> ? SIGMA MDX DEPLOY ?
+    const caption = `> âŒ SIGMA MDX DEPLOY ?
 
-> ?? INFORMATIONS
+> â„¹ï¸ INFORMATIONS
 > ?? Titre : ${title.substring(0, 60)}...
-> ?? Durée : ${duration}
-> ?? Chaîne : ${channel}
-> ??? Vues : ${views}
+> ?? Durï¿½e : ${duration}
+> ?? Chaï¿½ne : ${channel}
+> ðŸŽ¨ Vues : ${views}
 > ?? Format : ${format.toUpperCase()}
-> ?? Téléchargement terminé ?
+> ?? Tï¿½lï¿½chargement terminï¿½ ?
 
 > Dev by SIGMA MDX`;
 
@@ -54,7 +54,7 @@ export async function execute(sock, msg, args) {
   } catch (err) {
     console.error("? Erreur YouTube :", err);
     await sock.sendMessage(from, {
-      text: `> ? SIGMA MDX DEPLOY ?\n\n> ?? Service temporairement indisponible.\n> Essayez: https://y2mate.com`
+      text: `> âŒ SIGMA MDX DEPLOY ?\n\n> ?? Service temporairement indisponible.\n> Essayez: https://y2mate.com`
     }, { quoted: msg });
   }
 }

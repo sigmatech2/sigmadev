@@ -21,17 +21,17 @@ export async function execute(sock, msg, args) {
     const data = await response.json();
     
     if (!data.artist) {
-      await sock.sendMessage(from, { text: "> ? SIGMA MDX DEPLOY : Artiste non trouv�." }, { quoted: msg });
+      await sock.sendMessage(from, { text: "> ❌ SIGMA MDX DEPLOY : Artiste non trouv�." }, { quoted: msg });
       return;
     }
     
     const artistData = data.artist;
     
     const reply = `> ?? SIGMA MDX DEPLOY : ${artistData.name}
-??????????????????
+🎨🎨🎨🎨🎨🎨
 ?? Listeners: ${parseInt(artistData.stats.listeners).toLocaleString()}
 ?? Plays: ${parseInt(artistData.stats.playcount).toLocaleString()}
-??? Tags: ${artistData.tags.tag?.slice(0, 3).map(t => t.name).join(", ") || "N/A"}
+🎨 Tags: ${artistData.tags.tag?.slice(0, 3).map(t => t.name).join(", ") || "N/A"}
 ?? Bio: ${artistData.bio.summary?.substring(0, 200) || "N/A"}...
 ?? ${artistData.url}`;
     

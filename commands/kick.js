@@ -18,17 +18,17 @@ export async function execute(sock, msg, args) {
 
     const groupMetadata = await sock.groupMetadata(from);
 
-    // Récupérer les JID des membres à expulser
+    // Rï¿½cupï¿½rer les JID des membres ï¿½ expulser
 
     let targets = [];
 
-    // 1?? Si mention
+    // 1ï¸âƒ£ Si mention
 
     const mentioned = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid;
 
     if (mentioned && mentioned.length > 0) targets.push(...mentioned);
 
-    // 2?? Si réponse à un message
+    // 2ï¸âƒ£ Si rï¿½ponse ï¿½ un message
 
     const replied = msg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
 
@@ -44,7 +44,7 @@ export async function execute(sock, msg, args) {
 
       return await sock.sendMessage(from, {
 
-        text: "> SIGMA MDX DEPLOY: Mentionnez ou répondez au message du membre à supprimer !"
+        text: "> SIGMA MDX DEPLOY: Mentionnez ou rï¿½pondez au message du membre ï¿½ supprimer !"
 
       }, { quoted: msg });
 
@@ -58,19 +58,19 @@ export async function execute(sock, msg, args) {
 
     await sock.groupParticipantsUpdate(from, targets, "remove");
 
-    // Actualiser les infos du groupe après expulsion
+    // Actualiser les infos du groupe aprï¿½s expulsion
 
     const updatedGroup = await sock.groupMetadata(from);
 
     const remainingCount = updatedGroup.participants.length;
 
-    // Message de confirmation stylisé
+    // Message de confirmation stylisï¿½
 
-    const mentionsText = targets.map(jid => `?? @${jid.split("@")[0]} ??`).join("\n");
+    const mentionsText = targets.map(jid => `ðŸ‘¤ @${jid.split("@")[0]} âœ…`).join("\n");
 
     const confirmationText = `> SIGMA MDX DEPLOY:
-> ?? Membres expulsés :${mentionsText}
-> ?? Membres restants : ${remainingCount}`;
+> ðŸš« Membres expulsï¿½s :${mentionsText}
+> ðŸ‘¥ Membres restants : ${remainingCount}`;
 
     await sock.sendMessage(from, { 
 
@@ -82,7 +82,7 @@ export async function execute(sock, msg, args) {
 
   } catch (err) {
 
-    console.error("_?SIGMA MDX MDX??:_ Erreur kick :", err);
+    console.error("_âš¡SIGMA MDX MDXâš¡:_ Erreur kick :", err);
 
     await sock.sendMessage(msg.key.remoteJid, {
 
